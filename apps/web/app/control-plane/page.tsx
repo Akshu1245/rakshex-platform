@@ -392,7 +392,7 @@ export default function ControlPlanePage() {
                   Reconcile API consumption with assigned seats and service access.
                 </p>
               </div>
-              <p className="text-right text-sm text-teal-300">
+              <p className="text-right text-sm text-amber-200">
                 ${usageSummaryQuery.data?.totalCostUsd.toFixed(2) ?? "0.00"}
                 <span className="block text-xs text-gray-500">
                   {usageSummaryQuery.data?.totalRequests ?? 0} requests
@@ -430,7 +430,7 @@ export default function ControlPlanePage() {
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="/kill-switch"
-                className="rounded border border-teal-500/60 px-3 py-2 text-sm font-medium text-teal-300 hover:bg-teal-500/10"
+                className="rounded border border-amber-400/60 px-3 py-2 text-sm font-medium text-amber-200 hover:bg-amber-400/10"
               >
                 Kill switch
               </a>

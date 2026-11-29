@@ -26,7 +26,7 @@ export function RecordedRun() {
   if (!run) return null;
   return (
     <section className="mx-auto w-full max-w-[1280px] px-5 py-16 sm:px-6 xl:px-8" aria-label="Recorded local run">
-      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14B8A6]">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5B638]">
         {run.label}
       </p>
       <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
@@ -47,7 +47,7 @@ export function RecordedRun() {
               <tr key={i} className="border-t border-white/[0.06]">
                 <td className="p-3">refund.create</td>
                 <td className="p-3">{s.amountMinor.toLocaleString("en-US")}</td>
-                <td className={`p-3 font-semibold ${s.decision === "ALLOW" ? "text-[#14B8A6]" : "text-red-400"}`}>
+                <td className={`p-3 font-semibold ${s.decision === "ALLOW" ? "text-[#F5B638]" : "text-red-400"}`}>
                   {s.decision}
                 </td>
                 <td className="p-3">{s.reason}</td>
@@ -55,7 +55,7 @@ export function RecordedRun() {
             ))}
             <tr className="border-t border-white/[0.06]">
               <td className="p-3" colSpan={2}>Ledger verify</td>
-              <td className="p-3 font-semibold text-[#14B8A6]">{run.verifyBefore.ok ? "ok" : "failed"}</td>
+              <td className="p-3 font-semibold text-[#F5B638]">{run.verifyBefore.ok ? "ok" : "failed"}</td>
               <td className="p-3">{run.verifyBefore.checked} rows checked</td>
             </tr>
             <tr className="border-t border-white/[0.06]">

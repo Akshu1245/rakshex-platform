@@ -72,7 +72,7 @@ export default function WaitlistPage() {
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
             <div className="pt-2 lg:sticky lg:top-[126px]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#14B8A6]/25 bg-[#14B8A6]/[0.07] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-[#8FE3D8]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#F5B638]/25 bg-[#F5B638]/[0.07] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-[#FFD27A]">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Private beta
               </div>
@@ -80,7 +80,7 @@ export default function WaitlistPage() {
                 Request private-beta access.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-neutral-400">
-                The CLI and SDK are not yet published to npm. Access is by request. Start by
+                The current CLI and SDK are not yet published. Access is by request. Start by
                 capping one gateway key and testing Budget Lock on non-critical traffic.
               </p>
 
@@ -91,14 +91,14 @@ export default function WaitlistPage() {
                   "No self-serve checkout or commitment required to request an invite",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-2.5 text-sm leading-6 text-neutral-400">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#14B8A6]" aria-hidden="true" />
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#F5B638]" aria-hidden="true" />
                     {item}
                   </div>
                 ))}
               </div>
 
               <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs">
-                <Link href="/demo" className="font-semibold text-[#14B8A6] no-underline hover:text-[#5EEAD4]">
+                <Link href="/demo" className="font-semibold text-[#F5B638] no-underline hover:text-[#FFD27A]">
                   Try the browser demo →
                 </Link>
                 <Link href="/trust" className="font-semibold text-neutral-400 no-underline hover:text-white">
@@ -134,7 +134,7 @@ export default function WaitlistPage() {
                       onChange={(event) => setEmail(event.target.value)}
                       required
                       placeholder="you@company.com"
-                      className="mt-3 min-h-12 w-full rounded-lg border border-white/10 bg-black/25 px-4 text-base text-white placeholder:text-neutral-600 focus:border-[#14B8A6]/60 focus:outline-none"
+                      className="mt-3 min-h-12 w-full rounded-lg border border-white/10 bg-black/25 px-4 text-base text-white placeholder:text-neutral-600 focus:border-[#F5B638]/60 focus:outline-none"
                     />
                   </div>
 
@@ -151,11 +151,11 @@ export default function WaitlistPage() {
                             aria-pressed={active}
                             className={`w-full rounded-xl border p-4 text-left ${
                               active
-                                ? "border-[#14B8A6]/45 bg-[#14B8A6]/[0.06]"
+                                ? "border-[#F5B638]/45 bg-[#F5B638]/[0.06]"
                                 : "border-white/[0.08] bg-black/15 hover:border-white/15"
                             }`}
                           >
-                            <span className={`block text-sm font-semibold ${active ? "text-[#8FE3D8]" : "text-white"}`}>
+                            <span className={`block text-sm font-semibold ${active ? "text-[#FFD27A]" : "text-white"}`}>
                               {option.label}
                             </span>
                             <span className="mt-1 block text-xs leading-5 text-neutral-500">{option.detail}</span>
@@ -218,9 +218,9 @@ export default function WaitlistPage() {
                 </p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#14B8A6]/25 bg-[#0B1414] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.25)] sm:p-9" aria-live="polite">
-                <CheckCircle2 className="h-11 w-11 text-[#14B8A6]" aria-hidden="true" />
-                <p className="mt-6 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#14B8A6]">
+              <div className="rounded-2xl border border-[#F5B638]/25 bg-[#16140E] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.25)] sm:p-9" aria-live="polite">
+                <CheckCircle2 className="h-11 w-11 text-[#F5B638]" aria-hidden="true" />
+                <p className="mt-6 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5B638]">
                   {viaEmail ? "One more step" : "Request received"}
                 </p>
                 <h2 className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-white">
@@ -231,7 +231,7 @@ export default function WaitlistPage() {
                     Your email app should open with the request filled in. Send it and we will reply to{" "}
                     <strong className="font-semibold text-white">{email}</strong> with a private-beta
                     invite. If nothing opened, email{" "}
-                    <a href={mailtoHref} className="text-[#5EEAD4] underline underline-offset-2">
+                    <a href={mailtoHref} className="text-[#FFD27A] underline underline-offset-2">
                       rakshex@gmail.com
                     </a>
                     .

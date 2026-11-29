@@ -36,15 +36,15 @@ export function PublicHeader() {
       {showBanner && (
         <Link
           href="/waitlist"
-          className="block border-b border-[#14B8A6]/20 bg-[#0B1414] no-underline hover:bg-[#0D1918]"
+          className="block border-b border-[#F5B638]/20 bg-[#16140E] no-underline hover:bg-[#1A170F]"
         >
           <div className="mx-auto flex h-[34px] w-full max-w-[1280px] items-center justify-center gap-2 px-5 text-center text-[11px] font-medium text-neutral-300 sm:text-xs">
             <ShieldCheck
-              className="h-3.5 w-3.5 shrink-0 text-[#14B8A6]"
+              className="h-3.5 w-3.5 shrink-0 text-[#F5B638]"
               aria-hidden="true"
             />
             <span>Private beta · Early prototype · Request access</span>
-            <span className="hidden text-[#14B8A6] sm:inline">→</span>
+            <span className="hidden text-[#F5B638] sm:inline">→</span>
           </div>
         </Link>
       )}

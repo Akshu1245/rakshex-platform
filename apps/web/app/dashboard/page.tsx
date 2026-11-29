@@ -29,7 +29,7 @@ export default function DashboardPage() {
   if (!enabled) {
     return (
       <p className="p-8 text-sm text-neutral-400">
-        No workspace yet. <Link href="/onboarding" className="text-[#14B8A6]">Set one up</Link>.
+        No workspace yet. <Link href="/onboarding" className="text-[#F5B638]">Set one up</Link>.
       </p>
     );
   }
@@ -46,7 +46,7 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-6 sm:p-8">
       <header>
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#14B8A6]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5B638]">
           {workspace?.name ?? "Workspace"}
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-white">Agent firewall</h1>
@@ -65,7 +65,7 @@ export default function DashboardPage() {
       <section>
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold text-white">Latest decisions</h2>
-          <Link href="/agent-firewall" className="text-sm text-[#14B8A6] no-underline">
+          <Link href="/agent-firewall" className="text-sm text-[#F5B638] no-underline">
             Open the firewall
           </Link>
         </div>
@@ -78,7 +78,7 @@ export default function DashboardPage() {
                 <span>
                   {r.semanticAction} · {r.resource ?? "n/a"}
                 </span>
-                <span className={r.effectiveDecision === "ALLOW" ? "text-[#14B8A6]" : "text-red-400"}>
+                <span className={r.effectiveDecision === "ALLOW" ? "text-[#F5B638]" : "text-red-400"}>
                   {r.effectiveDecision}
                 </span>
               </li>

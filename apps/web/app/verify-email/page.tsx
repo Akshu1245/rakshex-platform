@@ -57,10 +57,10 @@ function VerifyEmailInner() {
         )}
 
         {token && status === "idle" && <p className="text-neutral-400 text-sm">Verifying…</p>}
-        {status === "ok" && <p className="text-teal-300 text-sm">{message}</p>}
+        {status === "ok" && <p className="text-amber-200 text-sm">{message}</p>}
         {status === "err" && <p className="text-red-400 text-sm">{message}</p>}
 
-        <Link href="/login" className="block mt-6 text-sm text-teal-400">
+        <Link href="/login" className="block mt-6 text-sm text-amber-300">
           Continue to login
         </Link>
       </div>

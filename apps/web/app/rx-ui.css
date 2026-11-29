@@ -88,15 +88,15 @@
   color: var(--rx-ink) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 0 0 1px rgba(20, 184, 166, 0.5),
-    0 6px 20px -6px rgba(20, 184, 166, 0.55);
+    0 0 0 1px rgba(245, 182, 56, 0.5),
+    0 6px 20px -6px rgba(245, 182, 56, 0.55);
 }
 .rx-btn-primary:hover {
-  background: linear-gradient(180deg, #5eead4 0%, var(--rx-teal-hi) 100%);
+  background: linear-gradient(180deg, #FFD27A 0%, var(--rx-teal-hi) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 0 0 1px rgba(45, 212, 191, 0.7),
-    0 10px 28px -6px rgba(20, 184, 166, 0.7);
+    0 10px 28px -6px rgba(245, 182, 56, 0.7);
 }
 
 /* Secondary: glass surface with a hairline border. */
@@ -171,16 +171,16 @@
     box-shadow 200ms var(--rx-ease);
 }
 .rx-card-hover:hover {
-  border-color: rgba(20, 184, 166, 0.35);
+  border-color: rgba(245, 182, 56, 0.35);
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 18px 40px -24px rgba(20, 184, 166, 0.45);
+    0 18px 40px -24px rgba(245, 182, 56, 0.45);
 }
 .rx-card-accent {
-  border-color: rgba(20, 184, 166, 0.28);
+  border-color: rgba(245, 182, 56, 0.28);
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(20, 184, 166, 0.14), transparent 55%),
+    radial-gradient(120% 120% at 100% 0%, rgba(245, 182, 56, 0.14), transparent 55%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)),
     #0a1112;
 }
@@ -193,7 +193,7 @@
   background: #06090e;
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.4),
-    0 30px 80px -30px rgba(20, 184, 166, 0.35),
+    0 30px 80px -30px rgba(245, 182, 56, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 .rx-window-bar {
@@ -234,8 +234,8 @@
     background-color 160ms var(--rx-ease);
 }
 a.rx-pill:hover {
-  border-color: rgba(20, 184, 166, 0.45);
-  background: rgba(20, 184, 166, 0.06);
+  border-color: rgba(245, 182, 56, 0.45);
+  background: rgba(245, 182, 56, 0.06);
 }
 .rx-pill > * {
   white-space: nowrap;
@@ -247,7 +247,7 @@ a.rx-pill:hover {
   height: 1.375rem;
   padding: 0 0.55rem;
   border-radius: 9999px;
-  background: rgba(20, 184, 166, 0.16);
+  background: rgba(245, 182, 56, 0.16);
   color: var(--rx-teal-soft);
   font-family: var(--rx-mono, ui-monospace, monospace);
   font-size: 0.6875rem;
@@ -294,8 +294,8 @@ a.rx-pill:hover {
   background: currentColor;
 }
 .rx-status-live {
-  border-color: rgba(20, 184, 166, 0.35);
-  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(245, 182, 56, 0.35);
+  background: rgba(245, 182, 56, 0.1);
   color: var(--rx-teal-soft);
 }
 .rx-status-proto {
@@ -325,7 +325,7 @@ a.rx-pill:hover {
   width: 70rem;
   height: 40rem;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(20, 184, 166, 0.16), transparent 70%);
+  background: radial-gradient(closest-side, rgba(245, 182, 56, 0.16), transparent 70%);
 }
 .rx-hero-bg::after {
   content: "";

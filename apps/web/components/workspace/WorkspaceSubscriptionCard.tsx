@@ -69,7 +69,7 @@ export function WorkspaceSubscriptionCard({ workspaceId }: { workspaceId: number
             );
             void utils.payment.getWorkspaceSubscription.invalidate({ workspaceId });
           },
-          theme: { color: "#14B8A6" },
+          theme: { color: "#F5B638" },
         });
         checkout.on("payment.failed", () => setMessage("Payment failed. No plan was activated."));
         checkout.open();
@@ -181,7 +181,7 @@ export function WorkspaceSubscriptionCard({ workspaceId }: { workspaceId: number
                 key={item.plan}
                 onClick={() => setPlan(item.plan)}
                 className={`rounded-md border p-4 text-left ${
-                  plan === item.plan ? "border-teal-500 bg-teal-950/20" : "border-neutral-700"
+                  plan === item.plan ? "border-amber-400 bg-teal-950/20" : "border-neutral-700"
                 }`}
               >
                 <p className="font-medium">{item.name}</p>

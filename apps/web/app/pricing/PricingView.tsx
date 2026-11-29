@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 const METERING_FAQ = [
   {
     q: "What is metered by RaksHex?",
-    a: "Budget Lock meters OpenAI-compatible (/v1/chat/completions) and Anthropic (/v1/messages) calls routed through the RaksHex gateway. For each call, worst-case cost is reserved before sending from our ~3,400-model pricing catalog and settled to real token cost afterwards.",
+    a: "Budget Lock meters OpenAI-compatible (/v1/chat/completions, /v1/responses, /v1/embeddings) and Anthropic (/v1/messages) calls routed through the RaksHex gateway. For each call, worst-case cost is reserved before sending from a price catalog of ~3,400 model entries and settled to real token cost afterwards.",
   },
   {
     q: "Are direct provider calls metered or capped?",
@@ -24,7 +24,7 @@ const METERING_FAQ = [
 
 export function PricingView({ initialPlans }: { initialPlans: readonly CatalogPlan[] }) {
   return (
-    <div className="min-h-screen bg-transparent pt-[94px] text-white selection:bg-[#14B8A6] selection:text-black">
+    <div className="min-h-screen bg-transparent pt-[94px] text-white selection:bg-[#F5B638] selection:text-black">
       <main className="mx-auto max-w-7xl px-5 pb-20 pt-14 sm:px-6 xl:px-8">
         <header className="mb-12 border-b border-white/[0.08] pb-8">
           <p className="rx-eyebrow">
@@ -72,11 +72,11 @@ function PlanCard({ plan, popular }: { plan: CatalogPlan; popular?: boolean }) {
   return (
     <div
       className={`relative flex flex-col justify-between rounded-2xl border bg-[#090D14]/75 p-8 ${
-        popular ? "border-[#14B8A6]/50" : "border-white/[0.08]"
+        popular ? "border-[#F5B638]/50" : "border-white/[0.08]"
       }`}
     >
       {popular && (
-        <div className="absolute right-5 top-5 rounded-full border border-[#14B8A6]/30 bg-[#14B8A6]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
+        <div className="absolute right-5 top-5 rounded-full border border-[#F5B638]/30 bg-[#F5B638]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FFD27A]">
           Planned team tier
         </div>
       )}
@@ -92,7 +92,7 @@ function PlanCard({ plan, popular }: { plan: CatalogPlan; popular?: boolean }) {
         <ul className="mb-8 space-y-3 text-sm text-neutral-300">
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2">
-              <span className="text-[#14B8A6]">✓</span>
+              <span className="text-[#F5B638]">✓</span>
               <span>{feature}</span>
             </li>
           ))}

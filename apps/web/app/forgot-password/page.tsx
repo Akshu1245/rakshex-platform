@@ -21,7 +21,7 @@ export default function ForgotPasswordPage() {
         </p>
 
         {done ? (
-          <div className="p-4 bg-teal-900/20 border border-teal-700/40 rounded-md text-sm text-teal-200">
+          <div className="p-4 bg-teal-900/20 border border-teal-700/40 rounded-md text-sm text-amber-100">
             If an account exists for that email, a reset link has been sent.
           </div>
         ) : (

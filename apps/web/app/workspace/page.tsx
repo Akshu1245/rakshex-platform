@@ -34,13 +34,13 @@ export default function WorkspacePage() {
           <p className="text-neutral-500 text-sm">Settings, members, and permissions</p>
         </div>
         <div className="flex gap-3 text-sm">
-          <Link href="/team" className="text-teal-400 hover:underline">
+          <Link href="/team" className="text-amber-300 hover:underline">
             Team
           </Link>
-          <Link href="/dashboard" className="text-teal-400 hover:underline">
+          <Link href="/dashboard" className="text-amber-300 hover:underline">
             Overview
           </Link>
-          <Link href="/api-keys" className="text-teal-400 hover:underline">
+          <Link href="/api-keys" className="text-amber-300 hover:underline">
             API keys
           </Link>
         </div>

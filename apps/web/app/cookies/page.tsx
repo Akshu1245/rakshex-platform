@@ -10,7 +10,7 @@ export default function CookiePolicy() {
   return (
     <main className="min-h-screen bg-transparent px-6 pb-20 pt-32 text-slate-300">
       <article className="mx-auto max-w-4xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#14B8A6]">Legal</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-[#F5B638]">Legal</p>
         <h1 className="mt-3 text-4xl font-bold text-white">Cookie Policy</h1>
         <p className="mt-3 text-sm text-slate-500">Effective 12 July 2026</p>
 
@@ -76,11 +76,11 @@ export default function CookiePolicy() {
 
         <p className="mt-12 text-sm text-slate-500">
           Also see the{" "}
-          <Link href="/privacy" className="text-[#14B8A6] hover:underline">
+          <Link href="/privacy" className="text-[#F5B638] hover:underline">
             Privacy Policy
           </Link>{" "}
           and the{" "}
-          <Link href="/legal" className="text-[#14B8A6] hover:underline">
+          <Link href="/legal" className="text-[#F5B638] hover:underline">
             Legal Center
           </Link>
           .

@@ -114,7 +114,7 @@ const usd = (n: number) =>
   n < 0.01 && n > 0 ? `$${n.toFixed(6)}` : `$${n.toFixed(2)}`;
 const card = "rounded-2xl border border-white/[0.09] bg-[#090D14]/75 p-6";
 const input =
-  "min-h-11 w-full rounded-lg border border-white/10 bg-black/25 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-[#14B8A6]/60 focus:outline-none";
+  "min-h-11 w-full rounded-lg border border-white/10 bg-black/25 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-[#F5B638]/60 focus:outline-none";
 const label = "block text-xs font-semibold text-neutral-400";
 
 export default function ConsolePage() {
@@ -393,7 +393,7 @@ export default function ConsolePage() {
           {notice && !error && (
             <div
               role="status"
-              className="mt-6 rounded-lg border border-[#14B8A6]/25 bg-[#14B8A6]/[0.06] px-4 py-3 text-sm text-[#8FE3D8]"
+              className="mt-6 rounded-lg border border-[#F5B638]/25 bg-[#F5B638]/[0.06] px-4 py-3 text-sm text-[#FFD27A]"
             >
               {notice}
             </div>
@@ -403,7 +403,7 @@ export default function ConsolePage() {
             <section className={`${card} mt-8 max-w-xl`}>
               <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
                 <KeyRound
-                  className="h-5 w-5 text-[#14B8A6]"
+                  className="h-5 w-5 text-[#F5B638]"
                   aria-hidden="true"
                 />{" "}
                 Sign in with your owner token
@@ -436,7 +436,7 @@ export default function ConsolePage() {
               </form>
               <p className="mt-5 text-xs text-neutral-500">
                 No token yet?{" "}
-                <Link href="/waitlist" className="text-[#14B8A6]">
+                <Link href="/waitlist" className="text-[#F5B638]">
                   Request access
                 </Link>
                 .
@@ -496,7 +496,7 @@ export default function ConsolePage() {
                           </div>
                           <div className="mt-2 h-2 rounded-full bg-white/[0.06]">
                             <div
-                              className={`h-2 rounded-full ${pct >= 100 ? "bg-amber-400" : pct >= 80 ? "bg-amber-300/80" : "bg-[#14B8A6]"}`}
+                              className={`h-2 rounded-full ${pct >= 100 ? "bg-amber-400" : pct >= 80 ? "bg-amber-300/80" : "bg-[#F5B638]"}`}
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -675,8 +675,8 @@ export default function ConsolePage() {
                   )}
                 </p>
                 {hookSecretShown && (
-                  <div className="mt-3 rounded-lg border border-[#14B8A6]/30 bg-black/30 p-4">
-                    <p className="text-xs font-semibold text-[#8FE3D8]">
+                  <div className="mt-3 rounded-lg border border-[#F5B638]/30 bg-black/30 p-4">
+                    <p className="text-xs font-semibold text-[#FFD27A]">
                       Your signing secret, shown once. Store it in your
                       receiver.
                     </p>
@@ -720,7 +720,7 @@ export default function ConsolePage() {
                   <div className="mt-3 flex gap-4 text-sm">
                     <button
                       type="button"
-                      className="text-[#14B8A6] hover:text-[#5EEAD4]"
+                      className="text-[#F5B638] hover:text-[#FFD27A]"
                       disabled={busy}
                       onClick={() => void testHook()}
                     >
@@ -753,8 +753,8 @@ export default function ConsolePage() {
                   Bind a key to an agent to enforce that agent&apos;s cap.
                 </p>
                 {newKey && (
-                  <div className="mt-4 rounded-lg border border-[#14B8A6]/30 bg-black/30 p-4">
-                    <p className="text-xs font-semibold text-[#8FE3D8]">
+                  <div className="mt-4 rounded-lg border border-[#F5B638]/30 bg-black/30 p-4">
+                    <p className="text-xs font-semibold text-[#FFD27A]">
                       New key, shown once. Copy it now.
                     </p>
                     <code className="mt-2 block break-all text-sm text-white">
@@ -930,7 +930,7 @@ export default function ConsolePage() {
               <section className={card}>
                 <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
                   <ShieldCheck
-                    className="h-5 w-5 text-[#14B8A6]"
+                    className="h-5 w-5 text-[#F5B638]"
                     aria-hidden="true"
                   />{" "}
                   Leaked-key reports
@@ -952,7 +952,7 @@ export default function ConsolePage() {
                             href={l.url}
                             rel="noopener noreferrer nofollow"
                             target="_blank"
-                            className="ml-2 text-[#14B8A6]"
+                            className="ml-2 text-[#F5B638]"
                           >
                             source
                           </a>

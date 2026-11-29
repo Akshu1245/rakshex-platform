@@ -28,20 +28,20 @@ export default function ContactPage() {
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-6 rx-card p-6">
             <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#14B8A6]/25 bg-[#14B8A6]/10">
-                <Mail className="h-4 w-4 text-[#14B8A6]" aria-hidden="true" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F5B638]/25 bg-[#F5B638]/10">
+                <Mail className="h-4 w-4 text-[#F5B638]" aria-hidden="true" />
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white">Email</h2>
                 <p className="mt-1 text-sm text-neutral-400">
                   General &amp; security:{" "}
-                  <a href="mailto:rakshex@gmail.com" className="text-[#14B8A6] hover:underline">
+                  <a href="mailto:rakshex@gmail.com" className="text-[#F5B638] hover:underline">
                     rakshex@gmail.com
                   </a>
                 </p>
                 <p className="mt-1 text-sm text-neutral-400">
                   Founder:{" "}
-                  <a href="mailto:akshay@rakshex.in" className="text-[#14B8A6] hover:underline">
+                  <a href="mailto:akshay@rakshex.in" className="text-[#F5B638] hover:underline">
                     akshay@rakshex.in
                   </a>
                 </p>
@@ -49,8 +49,8 @@ export default function ContactPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#14B8A6]/25 bg-[#14B8A6]/10">
-                <MapPin className="h-4 w-4 text-[#14B8A6]" aria-hidden="true" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F5B638]/25 bg-[#F5B638]/10">
+                <MapPin className="h-4 w-4 text-[#F5B638]" aria-hidden="true" />
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white">Location</h2>
@@ -63,7 +63,7 @@ export default function ContactPage() {
             <div>
               <h2 className="text-xl font-semibold text-white">Private-beta access</h2>
               <p className="mt-2 text-sm leading-6 text-neutral-400">
-                The CLI and SDK are not yet published to npm. Request access to test Budget Lock on
+                The current CLI and SDK are not yet published. Request access to test Budget Lock on
                 your OpenAI-compatible or Anthropic requests, or try the browser simulation first.
               </p>
             </div>

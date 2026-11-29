@@ -2,6 +2,8 @@ import "./globals-insforge.css";
 import "./globals.css";
 import "./investor-beta.css";
 import "./rx-ui.css";
+// v2 design: loaded last so it re-skins every page. Remove to restore the old look.
+import "./v2.css";
 import type { Metadata, Viewport } from "next";
 import { AuthProvider } from "../components/AuthProvider";
 import { CookieConsent } from "../components/CookieConsent";
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "RaksHex: Spend Limits and Change Safety for Your APIs",
     description:
-      "Budget Lock hard pre-call spend caps (private beta), Self-Repair draft PRs (prototype), and leaked-key / retirement CLI checks (in development).",
+      "Budget Lock hard pre-call spend caps (private beta), Self-Repair draft PRs (prototype), and leaked-key alerts (partly live) and CLI retirement checks.",
     type: "website",
     siteName: "RaksHex",
     locale: "en_US",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "RaksHex: Spend Limits and Change Safety for Your APIs",
     description:
-      "Budget Lock hard pre-call spend caps (private beta), Self-Repair draft PRs (prototype), and leaked-key / retirement CLI checks (in development).",
+      "Budget Lock hard pre-call spend caps (private beta), Self-Repair draft PRs (prototype), and leaked-key alerts (partly live) and CLI retirement checks.",
   },
 };
 

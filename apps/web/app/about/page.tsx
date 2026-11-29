@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata = {
   title: "About",
   description:
-    "RaksHex is built by an early-stage team in Bengaluru, India. Private beta: Budget Lock, Self-Repair prototype, and leaked-key / retirement checks.",
+    "RaksHex is built by its founder in Bengaluru, India. Private beta: Budget Lock, Self-Repair prototype, and leaked-key / retirement checks.",
   alternates: { canonical: "/about" },
 };
 
@@ -59,11 +59,11 @@ export default function AboutPage() {
             Spend limits and change safety for the APIs your code depends on.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-neutral-400 sm:text-lg">
-            RaksHex is in private beta, built by an early-stage team in Bengaluru, India. The CLI
-            and SDK are not yet published to npm. Access is by request.
+            RaksHex is in private beta, built by its founder in Bengaluru, India. The current CLI
+            and SDK are not yet published. Access is by request.
           </p>
           <p className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-500">
-            <MapPin className="h-4 w-4 text-[#14B8A6]" aria-hidden="true" /> Bengaluru, India
+            <MapPin className="h-4 w-4 text-[#F5B638]" aria-hidden="true" /> Bengaluru, India
           </p>
         </header>
       </section>
@@ -80,7 +80,7 @@ export default function AboutPage() {
               return (
                 <div key={f.name} className="rx-card rx-card-hover p-6">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#5EEAD4]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#FFD27A]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className={`rx-status ${f.statusClass}`}>{f.status}</span>
@@ -97,7 +97,7 @@ export default function AboutPage() {
           <p className="rx-eyebrow">How we build</p>
           <div className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {PRINCIPLES.map((p) => (
-              <div key={p.title} className="border-l-2 border-[#14B8A6]/40 pl-5">
+              <div key={p.title} className="border-l-2 border-[#F5B638]/40 pl-5">
                 <h3 className="text-base font-semibold text-white">{p.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-neutral-400">{p.body}</p>
               </div>

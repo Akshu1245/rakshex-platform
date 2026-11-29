@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata = {
   title: "Product: Budget Lock, Self-Repair & Leaked-Key Alerts",
   description:
-    "How RaksHex works today: Budget Lock pre-call spend caps (private beta), Self-Repair draft PRs for TypeScript API changes (prototype), and leaked-key / retirement CLI checks (in development).",
+    "How RaksHex works today: Budget Lock pre-call spend caps (private beta), Self-Repair draft PRs for TypeScript API changes (prototype), and leaked-key alerts (partly live) and CLI retirement checks.",
   alternates: { canonical: "/features" },
   openGraph: {
     title: "Product: Budget Lock, Self-Repair & Leaked-Key Alerts | RaksHex",
@@ -28,7 +28,7 @@ const SECTIONS = [
       "Route calls through the RaksHex gateway by changing your client base URL and authenticating with a RaksHex gateway key (plus an optional x-rakshex-agent-id header).",
       "Before forwarding a call, RaksHex checks every cap that applies (workspace cap, agent cap, and gateway-key cap) together in one check.",
       "If any cap would be exceeded, the gateway refuses the call immediately with HTTP 403 rakshex_budget_blocked.",
-      "Otherwise, the worst-case cost is reserved upfront (priced per model from a catalog of ~3,400 models) and settled to the real cost afterwards. Spend checks run in one Cloudflare Durable Object per workspace, which handles one spend check at a time, so two calls cannot both pass a cap at the same moment.",
+      "Otherwise, the worst-case cost is reserved upfront (priced per model from a price catalog of ~3,400 model entries) and settled to the real cost afterwards. Spend checks run in one Cloudflare Durable Object per workspace, which handles one spend check at a time, so two calls cannot both pass a cap at the same moment.",
       "Monthly caps reset automatically. Threshold alerts fire at 50%, 80%, and 100% via the budget.threshold webhook. Revoke any single gateway key immediately if it leaks.",
     ],
     limit:
@@ -99,14 +99,14 @@ function BudgetVisual() {
           <div key={s.label}>
             <div
               className={`rounded-xl border px-4 py-3 ${
-                i === 1 ? "border-[#14B8A6]/40 bg-[#14B8A6]/[0.07]" : "border-white/10 bg-white/[0.02]"
+                i === 1 ? "border-[#F5B638]/40 bg-[#F5B638]/[0.07]" : "border-white/10 bg-white/[0.02]"
               }`}
             >
               <p className="text-sm font-semibold text-white">{s.label}</p>
               <p className="mt-0.5 font-mono text-[11px] text-neutral-400">{s.sub}</p>
             </div>
             {i < steps.length - 1 && (
-              <div className="ml-6 h-4 w-px bg-gradient-to-b from-[#14B8A6]/60 to-transparent" aria-hidden="true" />
+              <div className="ml-6 h-4 w-px bg-gradient-to-b from-[#F5B638]/60 to-transparent" aria-hidden="true" />
             )}
           </div>
         ))}
@@ -142,7 +142,7 @@ function RepairVisual() {
         </code>
       </pre>
       <div className="grid gap-2 border-t border-white/[0.06] p-5 font-mono text-[11.5px]">
-        <span className="text-[#5EEAD4]">✓ tsc --noEmit passed</span>
+        <span className="text-[#FFD27A]">✓ tsc --noEmit passed</span>
         <span className="text-amber-300">● Draft pull request: waiting for human review</span>
         <span className="text-neutral-500">Never merged automatically</span>
       </div>
@@ -183,14 +183,14 @@ export default function FeaturesPage() {
             Spend limits and change safety for the APIs your code depends on.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-neutral-400 sm:text-lg">
-            RaksHex is in private beta, built by an early-stage team in Bengaluru, India. The CLI
-            and SDK are not yet published to npm. Access is by request. Below is what each part
+            RaksHex is in private beta, built by its founder in Bengaluru, India. The current CLI
+            and SDK are not yet published. Access is by request. Below is what each part
             does today, how it works, its status, and where it stops.
           </p>
           <nav className="mt-9 flex flex-wrap gap-2" aria-label="Product sections">
             {SECTIONS.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="rx-pill pl-3">
-                <span className="font-mono text-[11px] text-[#5EEAD4]">{s.num}</span>
+                <span className="font-mono text-[11px] text-[#FFD27A]">{s.num}</span>
                 <span>{s.name}</span>
               </a>
             ))}
@@ -215,7 +215,7 @@ export default function FeaturesPage() {
               >
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#5EEAD4]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#FFD27A]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className={`rx-status ${section.statusClass}`}>{section.status}</span>

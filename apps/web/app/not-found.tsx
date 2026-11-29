@@ -5,10 +5,10 @@ export default function NotFound() {
   return (
     <main className="flex min-h-[calc(100svh-94px)] items-center justify-center px-5 py-16 sm:px-6">
       <div className="w-full max-w-2xl rx-card p-7 text-left shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:p-10">
-        <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#14B8A6]/25 bg-[#14B8A6]/[0.07] text-[#14B8A6]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#F5B638]/25 bg-[#F5B638]/[0.07] text-[#F5B638]">
           <FileQuestion className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14B8A6]">
+        <p className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5B638]">
           404 · Route not found
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
@@ -36,7 +36,7 @@ export default function NotFound() {
             href="/waitlist"
             className="rx-btn rx-btn-secondary"
           >
-            <ShieldCheck className="h-4 w-4 text-[#14B8A6]" aria-hidden="true" /> Request access
+            <ShieldCheck className="h-4 w-4 text-[#F5B638]" aria-hidden="true" /> Request access
           </Link>
         </div>
       </div>

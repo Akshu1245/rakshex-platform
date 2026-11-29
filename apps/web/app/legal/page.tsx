@@ -69,7 +69,7 @@ export default function LegalCenter() {
     <main className="min-h-screen bg-transparent px-6 pb-20 pt-32 text-slate-100">
       <div className="mx-auto max-w-5xl">
         <header className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#14B8A6]">
+          <p className="text-sm font-semibold uppercase tracking-wide text-[#F5B638]">
             Legal Center
           </p>
           <h1 className="mt-3 text-4xl font-bold text-white md:text-5xl">
@@ -89,12 +89,12 @@ export default function LegalCenter() {
         <section className="mt-14 grid gap-4 md:grid-cols-2">
           {documents.map(({ title, description, href, download, icon: Icon }) => (
             <article key={title} className="border border-slate-800 bg-slate-950/30 p-6">
-              <Icon className="h-6 w-6 text-[#14B8A6]" aria-hidden="true" />
+              <Icon className="h-6 w-6 text-[#F5B638]" aria-hidden="true" />
               <h2 className="mt-5 text-xl font-semibold text-white">{title}</h2>
               <p className="mt-3 text-sm leading-6 text-slate-400">{description}</p>
               <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
                 {href ? (
-                  <Link className="text-[#14B8A6] hover:underline" href={href}>
+                  <Link className="text-[#F5B638] hover:underline" href={href}>
                     Read online
                   </Link>
                 ) : null}

@@ -55,7 +55,7 @@ export default function TrustCenter() {
               key={title}
               className="rx-card p-6"
             >
-              <Icon className="h-5 w-5 text-[#14B8A6]" aria-hidden="true" />
+              <Icon className="h-5 w-5 text-[#F5B638]" aria-hidden="true" />
               <h2 className="mt-4 text-xl font-semibold text-white">{title}</h2>
               <p className="mt-2 text-sm leading-6 text-neutral-400">{body}</p>
             </article>
@@ -96,15 +96,15 @@ export default function TrustCenter() {
           <h2 className="text-xl font-semibold text-white">Responsible disclosure</h2>
           <p className="mt-2 text-sm leading-6 text-neutral-400">
             To report a security issue or vulnerability, email{" "}
-            <a href="mailto:rakshex@gmail.com" className="text-[#14B8A6] hover:underline">
+            <a href="mailto:rakshex@gmail.com" className="text-[#F5B638] hover:underline">
               rakshex@gmail.com
             </a>{" "}
             (or{" "}
-            <a href="mailto:security@rakshex.in" className="text-[#14B8A6] hover:underline">
+            <a href="mailto:security@rakshex.in" className="text-[#F5B638] hover:underline">
               security@rakshex.in
             </a>
             ). Do not send live provider keys, passwords, or customer secrets over email. See{" "}
-            <a href="/.well-known/security.txt" className="text-[#14B8A6] hover:underline">
+            <a href="/.well-known/security.txt" className="text-[#F5B638] hover:underline">
               security.txt
             </a>
             .

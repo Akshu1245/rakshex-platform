@@ -26,7 +26,7 @@ export const EVALUATION_PLANS: readonly EvaluationPlan[] = [
     features: [
       "Budget Lock gateway evaluation quota (OpenAI-compatible & Anthropic)",
       "Per-workspace, per-agent, and per-key hard spend caps",
-      "Worst-case pre-call reservation & real-cost settlement (~3,400 models)",
+      "Worst-case pre-call reservation & real-cost settlement (~3,400-entry price catalog)",
       "Free CLI checks: rakshex secrets --bundle & rakshex retirements",
     ],
   },

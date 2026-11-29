@@ -50,7 +50,7 @@ export default function DocsOverview() {
           <code>tsc --noEmit</code>, and waits for human review. It never merges.
         </li>
         <li>
-          <strong>Leaked-key alerts (in development):</strong> Scans built bundles (
+          <strong>Leaked-key alerts (partly live):</strong> Scans built bundles (
           <code>rakshex secrets --bundle</code>) for keys shipping to browsers and checks code
           against API retirements (<code>rakshex retirements</code>).
         </li>
@@ -65,8 +65,8 @@ export default function DocsOverview() {
 
       <h2 id="access">Access &amp; packages</h2>
       <p>
-        RaksHex is in private beta, built by an early-stage team in Bengaluru, India. The CLI and
-        SDK are not yet published to npm. Access is by request.
+        RaksHex is in private beta, built by its founder in Bengaluru, India. The current CLI and
+        SDK are not yet published. Access is by request.
       </p>
       <p>
         <Link href="/waitlist" className="docs-link">

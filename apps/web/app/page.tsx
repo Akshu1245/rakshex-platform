@@ -1,4 +1,5 @@
-import HomePageClient from "./HomePageClient";
+// v2 design. The previous homepage is kept in ./HomePageClient (unchanged).
+import HomeV2 from "./HomeV2";
 
 export const metadata = {
   title: { absolute: "RaksHex: Spend Limits and Change Safety for Your APIs" },
@@ -15,16 +16,16 @@ export const metadata = {
   openGraph: {
     title: "RaksHex: Spend Limits and Change Safety for Your APIs",
     description:
-      "Hard pre-call spend caps via the RaksHex gateway, TypeScript draft-PR self-repair (prototype), and leaked-key checks (in development).",
+      "Hard pre-call spend caps via the RaksHex gateway, TypeScript draft-PR self-repair (prototype), and leaked-key alerts (partly live).",
     url: "/",
   },
   twitter: {
     title: "RaksHex: Spend Limits and Change Safety for Your APIs",
     description:
-      "Hard pre-call spend caps via the RaksHex gateway, TypeScript draft-PR self-repair (prototype), and leaked-key checks (in development).",
+      "Hard pre-call spend caps via the RaksHex gateway, TypeScript draft-PR self-repair (prototype), and leaked-key alerts (partly live).",
   },
 };
 
 export default function Page() {
-  return <HomePageClient />;
+  return <HomeV2 />;
 }

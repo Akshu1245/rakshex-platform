@@ -43,7 +43,7 @@ export default function ApiKeysPage() {
             Keys are hashed at rest. The raw secret is shown only once at creation or rotation.
           </p>
         </div>
-        <Link href="/workspace" className="text-sm text-teal-400">
+        <Link href="/workspace" className="text-sm text-amber-300">
           Workspace
         </Link>
       </div>

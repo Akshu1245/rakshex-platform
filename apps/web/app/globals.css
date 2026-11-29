@@ -102,29 +102,29 @@ textarea:focus,
 button:hover,
 .btn-primary:hover {
   transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+  box-shadow: 0 4px 12px rgba(245, 182, 56, 0.2);
 }
 
 button:active,
 .btn-primary:active {
   transform: scale(0.98);
-  box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1);
+  box-shadow: 0 2px 6px rgba(245, 182, 56, 0.1);
 }
 
 .btn-secondary:hover {
-  background-color: rgba(20, 184, 166, 0.1);
-  border-color: #0d9488;
+  background-color: rgba(245, 182, 56, 0.1);
+  border-color: #D99A1E;
   transform: scale(1.02);
 }
 
 .btn-tertiary:hover {
-  color: #0d9488;
+  color: #D99A1E;
   text-decoration: underline;
 }
 
 /* === Link Hover === */
 a:hover {
-  color: #0d9488;
+  color: #D99A1E;
   text-decoration: underline;
 }
 
@@ -136,15 +136,15 @@ a:hover {
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: #0d9488;
+  border-color: #D99A1E;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border: 2px solid #14b8a6;
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+  border: 2px solid #F5B638;
+  box-shadow: 0 0 0 3px rgba(245, 182, 56, 0.1);
 }
 
 /* === Focus Rings for Accessibility === */
@@ -154,7 +154,7 @@ input:focus,
 select:focus,
 textarea:focus,
 [role="button"]:focus-visible {
-  outline: 2px solid #14b8a6 !important;
+  outline: 2px solid #F5B638 !important;
   outline-offset: 2px !important;
 }
 
@@ -173,13 +173,13 @@ textarea:focus,
 }
 
 .glow-sm {
-  box-shadow: 0 0 8px rgba(20, 184, 166, 0.1);
+  box-shadow: 0 0 8px rgba(245, 182, 56, 0.1);
 }
 .glow-md {
-  box-shadow: 0 0 12px rgba(20, 184, 166, 0.15);
+  box-shadow: 0 0 12px rgba(245, 182, 56, 0.15);
 }
 .glow-lg {
-  box-shadow: 0 0 16px rgba(20, 184, 166, 0.2);
+  box-shadow: 0 0 16px rgba(245, 182, 56, 0.2);
 }
 
 .material-symbols-outlined {
@@ -209,7 +209,7 @@ textarea:focus,
 }
 
 .glass-card:hover {
-  border-color: rgba(20, 184, 166, 0.3);
+  border-color: rgba(245, 182, 56, 0.3);
 }
 
 .glass-panel {
@@ -353,10 +353,10 @@ textarea:focus,
 
 /* Custom RaksHex Animations & Classes */
 .emerald-glow {
-  border: 1px solid #14b8a6;
+  border: 1px solid #F5B638;
 }
 .emerald-border-active {
-  border: 1px solid #14b8a6;
+  border: 1px solid #F5B638;
 }
 .pulse-emerald {
   animation: pulse-emerald-anim 2s infinite;
@@ -538,15 +538,15 @@ textarea:focus,
 }
 
 .text-cyan-accent {
-  color: #14b8a6;
+  color: #F5B638;
 }
 
 .bg-cyan-accent {
-  background-color: #14b8a6;
+  background-color: #F5B638;
 }
 
 .border-cyan-accent {
-  border-color: rgba(20, 184, 166, 0.2);
+  border-color: rgba(245, 182, 56, 0.2);
 }
 
 /* Logo Marquee Styling */
@@ -577,7 +577,7 @@ textarea:focus,
 .marquee-active-name {
   font-size: 15px;
   font-weight: 600;
-  color: #14b8a6;
+  color: #F5B638;
   transition: opacity 0.3s ease;
   min-width: 120px;
 }
@@ -722,7 +722,7 @@ textarea:focus,
 .hero-marquee-label-container .marquee-active-name {
   font-size: 15px;
   font-weight: 600;
-  color: #14b8a6;
+  color: #F5B638;
 }
 
 .marquee-full-width {
@@ -805,7 +805,7 @@ textarea:focus,
 .connector-line-solid {
   width: 2px;
   flex: 1;
-  background: #14b8a6;
+  background: #F5B638;
 }
 
 .connector-arrowhead {
@@ -813,7 +813,7 @@ textarea:focus,
   height: 0;
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
-  border-top: 8px solid #14b8a6;
+  border-top: 8px solid #F5B638;
 }
 
 /* BOTTOM ROW */
@@ -831,7 +831,7 @@ textarea:focus,
 /* CARD 2 — RaksHex main */
 .card-main {
   flex: 1;
-  border-color: rgba(20, 184, 166, 0.5) !important;
+  border-color: rgba(245, 182, 56, 0.5) !important;
   z-index: 2;
   position: relative;
 }
@@ -847,7 +847,7 @@ textarea:focus,
 .connector-dots {
   width: 60px;
   height: 2px;
-  background-image: radial-gradient(circle, #14b8a6 1.5px, transparent 1.5px);
+  background-image: radial-gradient(circle, #F5B638 1.5px, transparent 1.5px);
   background-size: 10px 2px;
   background-repeat: repeat-x;
 }
@@ -875,7 +875,7 @@ textarea:focus,
   position: absolute;
   width: 10px;
   height: 10px;
-  background: #14b8a6;
+  background: #F5B638;
   border-radius: 50%;
   left: -4px;
   top: 0;
@@ -916,9 +916,9 @@ textarea:focus,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(20, 184, 166, 0.15);
-  border: 1px solid rgba(20, 184, 166, 0.35);
-  color: #14b8a6;
+  background: rgba(245, 182, 56, 0.15);
+  border: 1px solid rgba(245, 182, 56, 0.35);
+  color: #F5B638;
   font-size: 12px;
   font-weight: 500;
   padding: 4px 12px;
@@ -929,7 +929,7 @@ textarea:focus,
 .badge-dot {
   width: 6px;
   height: 6px;
-  background: #14b8a6;
+  background: #F5B638;
   border-radius: 50%;
 }
 
@@ -960,7 +960,7 @@ textarea:focus,
   font-size: 13px;
 }
 .row-value.green {
-  color: #14b8a6;
+  color: #F5B638;
 }
 .row-value.yellow {
   color: #94a3b8;
@@ -1006,7 +1006,7 @@ textarea:focus,
 .score-value {
   font-size: 18px;
   font-weight: 700;
-  color: #14b8a6;
+  color: #F5B638;
   text-align: center;
 }
 
@@ -1050,7 +1050,7 @@ textarea:focus,
   position: absolute;
   width: 10px;
   height: 10px;
-  background: #14b8a6;
+  background: #F5B638;
   border-radius: 50%;
   left: 50%;
   top: 0;
@@ -1079,7 +1079,7 @@ textarea:focus,
   position: absolute;
   width: 8px;
   height: 8px;
-  background: #14b8a6;
+  background: #F5B638;
   border-radius: 50%;
   top: 50%;
   left: 0;
@@ -1208,7 +1208,7 @@ textarea:focus,
 .status-dot {
   width: 8px;
   height: 8px;
-  background: #14b8a6;
+  background: #F5B638;
   border-radius: 50%;
   animation: pulse-dot 2s ease-in-out infinite;
 }
@@ -1291,7 +1291,7 @@ textarea:focus,
 }
 
 .docs-cta {
-  background: #14b8a6;
+  background: #F5B638;
   color: #fff;
   font-size: 14px;
   font-weight: 600;
@@ -1302,7 +1302,7 @@ textarea:focus,
 }
 
 .docs-cta:hover {
-  background: #0d9488;
+  background: #D99A1E;
 }
 
 .docs-tabs {
@@ -1325,7 +1325,7 @@ textarea:focus,
 
 .docs-tab.active {
   color: white;
-  border-bottom-color: #14b8a6;
+  border-bottom-color: #F5B638;
 }
 
 .docs-body {
@@ -1369,8 +1369,8 @@ textarea:focus,
 }
 
 .sidenav-item.active {
-  background: rgba(20, 184, 166, 0.12);
-  color: #14b8a6;
+  background: rgba(245, 182, 56, 0.12);
+  color: #F5B638;
 }
 
 .sidenav-icon {
@@ -1456,7 +1456,7 @@ textarea:focus,
 
 .docs-breadcrumb {
   font-size: 13px;
-  color: #14b8a6;
+  color: #F5B638;
   font-weight: 500;
   margin-bottom: 8px;
 }
@@ -1546,7 +1546,7 @@ textarea:focus,
 }
 
 .docs-link {
-  color: #14b8a6;
+  color: #F5B638;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -1590,14 +1590,14 @@ textarea:focus,
 
 .toc-link:hover,
 .toc-link.active {
-  color: #14b8a6;
-  border-left-color: #14b8a6;
+  color: #F5B638;
+  border-left-color: #F5B638;
 }
 
 /* ==========================================================================
    GLOBAL THEME OVERRIDES FOR UNIFIED VISUAL IDENTITY
    Remaps legacy/alternative background, border, text, and button utilities
-   to the Teal (#14B8A6), Deep Navy (#0F1419), and Card (#1A1F2E) design system.
+   to the Teal (#F5B638), Deep Navy (#0F1419), and Card (#1A1F2E) design system.
    ========================================================================== */
 
 /* 1. Card & Panel Background Overrides */
@@ -1629,59 +1629,59 @@ textarea:focus,
 .border-neutral-900,
 .border-gray-600,
 .border-\[\#2D3E50\] {
-  border-color: rgba(20, 184, 166, 0.2) !important;
+  border-color: rgba(245, 182, 56, 0.2) !important;
 }
 
 .border-gray-700\/50,
 .border-slate-900\/50,
 .border-neutral-900\/50 {
-  border-color: rgba(20, 184, 166, 0.1) !important;
+  border-color: rgba(245, 182, 56, 0.1) !important;
 }
 
 /* 2.5 Focus States Overrides */
 .focus\:ring-blue-500:focus {
-  --tw-ring-color: #14b8a6 !important;
-  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2) !important;
+  --tw-ring-color: #F5B638 !important;
+  box-shadow: 0 0 0 2px rgba(245, 182, 56, 0.2) !important;
 }
 .focus\:border-blue-500:focus {
-  border-color: #14b8a6 !important;
+  border-color: #F5B638 !important;
 }
 
 /* 3. Text Color & Accents Overrides */
 .text-blue-500,
 .text-blue-400,
 .text-indigo-400 {
-  color: #14b8a6 !important;
+  color: #F5B638 !important;
 }
 
 .text-blue-300 {
-  color: #2dd4bf !important;
+  color: #FFC657 !important;
 }
 
 .text-blue-600 {
-  color: #0d9488 !important;
+  color: #D99A1E !important;
 }
 
 /* Hover text colors */
 .hover\:text-blue-400:hover,
 .hover\:text-blue-300:hover {
-  color: #2dd4bf !important;
+  color: #FFC657 !important;
 }
 
 /* 4. Background Accent / Badge / Utility Overrides */
 .bg-blue-500,
 .bg-indigo-600 {
-  background-color: #14b8a6 !important;
+  background-color: #F5B638 !important;
 }
 
 .bg-blue-600 {
-  background-color: #0d9488 !important;
+  background-color: #D99A1E !important;
 }
 
 .bg-blue-900\/30,
 .bg-blue-900\/40,
 .bg-blue-950 {
-  background-color: rgba(20, 184, 166, 0.15) !important;
+  background-color: rgba(245, 182, 56, 0.15) !important;
 }
 
 /* 5. Button Hover & Interactive Overrides */
@@ -1689,70 +1689,70 @@ textarea:focus,
 .hover\:bg-blue-500:hover,
 .hover\:bg-indigo-700:hover,
 .hover\:bg-neutral-750:hover {
-  background-color: #0d9488 !important;
-  border-color: #14b8a6 !important;
+  background-color: #D99A1E !important;
+  border-color: #F5B638 !important;
 }
 
 .hover\:border-blue-500:hover,
 .hover\:border-neutral-800:hover,
 .hover\:border-gray-400:hover {
-  border-color: #14b8a6 !important;
+  border-color: #F5B638 !important;
 }
 
 /* 6. Gradient Header Overrides (Blue/Indigo -> Teal/Dark Teal) */
 .from-blue-400 {
-  --tw-gradient-from: #14b8a6 !important;
-  --tw-gradient-to: rgba(20, 184, 166, 0) !important;
+  --tw-gradient-from: #F5B638 !important;
+  --tw-gradient-to: rgba(245, 182, 56, 0) !important;
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
 }
 
 .to-indigo-400 {
-  --tw-gradient-to: #0d9488 !important;
+  --tw-gradient-to: #D99A1E !important;
 }
 
 /* 7. Docs Page Premium Upgrades */
 .docs-navbar {
   background: rgba(15, 20, 25, 0.9) !important;
-  border-bottom-color: rgba(20, 184, 166, 0.15) !important;
+  border-bottom-color: rgba(245, 182, 56, 0.15) !important;
 }
 
 .docs-tabs {
   background: rgba(15, 20, 25, 0.8) !important;
-  border-bottom-color: rgba(20, 184, 166, 0.15) !important;
+  border-bottom-color: rgba(245, 182, 56, 0.15) !important;
 }
 
 .docs-sidebar {
-  border-right-color: rgba(20, 184, 166, 0.15) !important;
+  border-right-color: rgba(245, 182, 56, 0.15) !important;
 }
 
 .docs-article h2 {
-  border-top-color: rgba(20, 184, 166, 0.1) !important;
+  border-top-color: rgba(245, 182, 56, 0.1) !important;
 }
 
 .docs-card {
   background: #1a1f2e !important;
-  border: 1px solid rgba(20, 184, 166, 0.2) !important;
+  border: 1px solid rgba(245, 182, 56, 0.2) !important;
 }
 
 .docs-card:hover {
-  background: rgba(20, 184, 166, 0.05) !important;
-  border-color: #14b8a6 !important;
+  background: rgba(245, 182, 56, 0.05) !important;
+  border-color: #F5B638 !important;
 }
 
 .docs-copy-btn {
-  background: rgba(20, 184, 166, 0.1) !important;
-  border-color: rgba(20, 184, 166, 0.2) !important;
+  background: rgba(245, 182, 56, 0.1) !important;
+  border-color: rgba(245, 182, 56, 0.2) !important;
 }
 
 .docs-copy-btn:hover {
-  background: rgba(20, 184, 166, 0.2) !important;
-  border-color: #14b8a6 !important;
+  background: rgba(245, 182, 56, 0.2) !important;
+  border-color: #F5B638 !important;
 }
 
 .docs-article pre,
 .docs-code-block pre {
   background: #0b0f17;
-  border: 1px solid rgba(20, 184, 166, 0.2);
+  border: 1px solid rgba(245, 182, 56, 0.2);
   border-radius: 8px;
   padding: 16px 18px;
   overflow-x: auto;
@@ -1763,7 +1763,7 @@ textarea:focus,
 .docs-code-block pre code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-size: 13px;
-  color: #5eead4;
+  color: #FFD27A;
   line-height: 1.65;
   white-space: pre;
 }
@@ -1771,8 +1771,8 @@ textarea:focus,
 .docs-article :not(pre) > code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-size: 13px;
-  background: rgba(20, 184, 166, 0.1);
-  color: #5eead4;
+  background: rgba(245, 182, 56, 0.1);
+  color: #FFD27A;
   padding: 1px 6px;
   border-radius: 4px;
 }
@@ -1792,7 +1792,7 @@ textarea:focus,
 .docs-note {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.5);
-  border-left: 2px solid #14b8a6;
+  border-left: 2px solid #F5B638;
   padding-left: 12px;
   margin: 8px 0 24px;
 }
@@ -1818,8 +1818,8 @@ textarea:focus,
   right: 8px;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.55);
-  background: rgba(20, 184, 166, 0.12);
-  border: 1px solid rgba(20, 184, 166, 0.25);
+  background: rgba(245, 182, 56, 0.12);
+  border: 1px solid rgba(245, 182, 56, 0.25);
   border-radius: 6px;
   padding: 4px 8px;
   cursor: pointer;
@@ -1828,7 +1828,7 @@ textarea:focus,
 
 .docs-code-copy:hover {
   color: white;
-  border-color: #14b8a6;
+  border-color: #F5B638;
 }
 
 .docs-code-block pre {
@@ -1836,12 +1836,12 @@ textarea:focus,
 }
 
 .sidenav-child.active {
-  color: #14b8a6;
+  color: #F5B638;
 }
 
 /* Global Selection Styling */
 ::selection {
-  background: #14b8a6 !important;
+  background: #F5B638 !important;
   color: #0f1419 !important;
 }
 
@@ -1850,7 +1850,7 @@ textarea:focus,
   /* Matches the radial teal glow used in the hero section and the site
      header, so the auth screens don't read as a flat, disconnected panel. */
   background:
-    radial-gradient(circle at 50% 25%, rgba(20, 184, 166, 0.1), transparent 65%),
+    radial-gradient(circle at 50% 25%, rgba(245, 182, 56, 0.1), transparent 65%),
     #0a0a0a;
   position: relative;
   overflow: hidden;
