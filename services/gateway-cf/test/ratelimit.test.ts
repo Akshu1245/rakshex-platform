@@ -80,5 +80,6 @@ describe("per-key rate limit (in the workspace Durable Object)", () => {
     expect(Number(last!.headers.get("retry-after"))).toBeGreaterThan(0);
     expect(((await last!.json()) as any).error.code).toBe("rakshex_rate_limited");
     expect(f.calls.length).toBe(statuses.filter((x) => x === 200).length);
-  });
+    // 61 sequential proxy calls: can pass 5 s when the whole suite runs at once.
+  }, 30_000);
 });

@@ -161,3 +161,47 @@ export function anthropicCollector(): UsageCollector {
         : undefined,
   };
 }
+
+/**
+ * OpenAI Responses API `usage`: input_tokens (includes cached), output_tokens
+ * (includes reasoning), input_tokens_details.cached_tokens.
+ */
+export function extractResponsesUsage(payload: unknown): Usage | undefined {
+  const usage = obj(obj(payload)?.usage);
+  if (!usage) return undefined;
+  const input = num(usage.input_tokens);
+  const output = num(usage.output_tokens);
+  const cached = num(obj(usage.input_tokens_details)?.cached_tokens);
+  if (![input, output, cached].every(Number.isFinite)) return undefined;
+  return { inputTokens: input, outputTokens: output, cacheReadTokens: cached, cacheWriteTokens: 0 };
+}
+
+/** OpenAI embeddings `usage`: prompt_tokens only (no output). */
+export function extractEmbeddingsUsage(payload: unknown): Usage | undefined {
+  const usage = obj(obj(payload)?.usage);
+  if (!usage) return undefined;
+  const prompt = num(usage.prompt_tokens);
+  if (!Number.isFinite(prompt)) return undefined;
+  return { inputTokens: prompt, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 };
+}
+
+/**
+ * Responses API stream: the final event (`response.completed`, or
+ * `response.incomplete` when cut by max_output_tokens) carries
+ * `response.usage`. A stream without it never finished: undefined (settle reserved).
+ */
+export function responsesCollector(): UsageCollector {
+  let latest: Usage | undefined;
+  const r = lineReader((d) => {
+    const o = obj(d);
+    if (!o || typeof o.type !== "string") return;
+    if (
+      o.type === "response.completed" ||
+      o.type === "response.incomplete" ||
+      o.type === "response.failed"
+    ) {
+      latest = extractResponsesUsage(obj(o.response)) ?? latest;
+    }
+  });
+  return { feed: r.feed, end: r.end, result: () => latest };
+}

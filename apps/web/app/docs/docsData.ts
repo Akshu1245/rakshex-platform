@@ -60,6 +60,14 @@ Content-Type: application/json
 }</code></pre>
       <p>The provider is never called for a refused request, so it costs nothing. On <code>/v1/messages</code> the refusal uses Anthropic's error format: HTTP 403 with <code>{"type":"error","error":{"type":"permission_error",...}}</code>.</p>
 
+      <h2 id="endpoints">Supported endpoints</h2>
+      <ul>
+        <li><code>POST /v1/chat/completions</code>: OpenAI and OpenAI-compatible, with streaming.</li>
+        <li><code>POST /v1/responses</code>: the OpenAI Responses API (used by the Agents SDK), with streaming. Function tools only: hosted tools such as web search and file search, and <code>background</code> mode, are refused with HTTP 400, because they are billed outside token usage and a cap could not hold.</li>
+        <li><code>POST /v1/embeddings</code>: OpenAI embeddings.</li>
+        <li><code>POST /v1/messages</code>: Anthropic, with streaming.</li>
+      </ul>
+
       <h2 id="limits">Honest limits</h2>
       <p>Only calls routed through the RaksHex gateway are capped. Calls made directly to a provider are not metered or blocked.</p>
       <p>Each gateway key can make at most 60 calls per minute. Over that, the gateway answers HTTP 429 with a <code>retry-after</code> header and code <code>rakshex_rate_limited</code>, before any spend. If your app needs more, use one key per service or ask us.</p>

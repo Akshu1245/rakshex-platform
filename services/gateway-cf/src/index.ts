@@ -5,6 +5,8 @@
 import type { Env } from "./env";
 import { handleChatCompletions } from "./proxy/openai";
 import { handleMessages } from "./proxy/anthropic";
+import { handleResponses } from "./proxy/responses";
+import { handleEmbeddings } from "./proxy/embeddings";
 import { handleAdmin } from "./admin/router";
 import { handleGithubLeaks } from "./leaks/github";
 import { handleSelfServeBudget } from "./selfserve";
@@ -42,6 +44,13 @@ export default {
     if (pathname === "/v1/chat/completions") {
       if (request.method !== "POST") return json(405, { error: { message: "method not allowed" } });
       return handleChatCompletions(request, env, ctx);
+    }
+
+    if (pathname === "/v1/responses" || pathname === "/v1/embeddings") {
+      if (request.method !== "POST") return json(405, { error: { message: "method not allowed" } });
+      return pathname === "/v1/responses"
+        ? handleResponses(request, env, ctx)
+        : handleEmbeddings(request, env, ctx);
     }
 
     if (pathname === "/v1/messages") {

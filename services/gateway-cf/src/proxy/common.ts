@@ -21,10 +21,30 @@ import { parsePublicHttpsUrl } from "./hosts";
 import {
   anthropicCollector,
   extractAnthropicUsage,
+  extractEmbeddingsUsage,
   extractOpenAiUsage,
+  extractResponsesUsage,
   openAiCollector,
+  responsesCollector,
   type Usage,
 } from "./usage";
+
+/**
+ * Which API the call is for. kind decides auth headers and error format;
+ * route decides path, body checks and usage format.
+ */
+export type Route = "chat" | "messages" | "responses" | "embeddings";
+
+/**
+ * Responses API: input the gateway cannot see when the call continues a
+ * stored conversation (previous_response_id / conversation). Reserved on top
+ * of the visible input so the cap holds; settled at the real usage.
+ */
+export const STORED_CONTEXT_ALLOWANCE = 128_000;
+
+/** Responses API tools billed outside token usage: refused (the cap must hold). */
+const BILLED_TOOL_RE =
+  /^(web_search|file_search|code_interpreter|image_generation|computer_use|mcp)/;
 
 export const MAX_BODY_BYTES = 4 * 1024 * 1024;
 const MAX_UPSTREAM_ERROR_CHARS = 8_192;
@@ -40,6 +60,7 @@ export interface ProxyDeps {
       provider: Provider | null;
       promptPayload: unknown;
       maxOutputTokens?: number | null;
+      extraInputTokens?: number;
     }): WorstCase;
     actualCostUsd(o: { model: string; provider: Provider | null } & ActualUsage): {
       costUsd: number;
@@ -58,6 +79,13 @@ export interface ProxyDeps {
 export const RATE_LIMIT_PER_MINUTE = 60;
 
 export type Kind = "openai" | "anthropic";
+
+const OPENAI_PATH: Record<Route, string> = {
+  chat: "/chat/completions",
+  responses: "/responses",
+  embeddings: "/embeddings",
+  messages: "/messages", // unused: Anthropic has its own base URL
+};
 
 function defaultDeps(env: Env): ProxyDeps {
   return {
@@ -170,6 +198,7 @@ export async function handleProxy(
   env: Env,
   ctx: ExecutionContext,
   overrides?: Partial<ProxyDeps>,
+  route: Route = kind === "anthropic" ? "messages" : "chat",
 ): Promise<Response> {
   const deps: ProxyDeps = { ...defaultDeps(env), ...overrides };
   const startedAt = deps.now();
@@ -226,13 +255,55 @@ export async function handleProxy(
     return fail(400, "invalid_request", "A model name (max 256 characters) is required");
   }
   const messages = body.messages;
-  if (!Array.isArray(messages) || messages.length === 0 || messages.length > 1_000) {
-    return fail(400, "invalid_request", "messages must be a non-empty array (max 1000)");
+  let extraInputTokens = 0;
+  if (route === "chat" || route === "messages") {
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 1_000) {
+      return fail(400, "invalid_request", "messages must be a non-empty array (max 1000)");
+    }
+  } else {
+    const input = body.input;
+    const okInput =
+      (typeof input === "string" && input.length > 0) ||
+      (Array.isArray(input) &&
+        input.length > 0 &&
+        input.length <= (route === "embeddings" ? 2_048 : 1_000));
+    if (!okInput) {
+      return fail(400, "invalid_request", "input must be a non-empty string or array");
+    }
+  }
+  if (route === "responses") {
+    // Usage of a background response arrives later, outside this request.
+    if (body.background === true) {
+      return fail(
+        400,
+        "unsupported_parameter",
+        "background responses are not supported through Budget Lock (usage would arrive after the call)",
+      );
+    }
+    // Hosted tools are billed per call, outside token usage: the cap could not hold.
+    if (Array.isArray(body.tools)) {
+      for (const t of body.tools) {
+        const type = isRecord(t) && typeof t.type === "string" ? t.type : "";
+        if (BILLED_TOOL_RE.test(type)) {
+          return fail(
+            400,
+            "unsupported_tool",
+            `The ${type} tool is billed outside token usage and is not supported through Budget Lock. Use function tools.`,
+          );
+        }
+      }
+    }
+    if (body.previous_response_id != null || body.conversation != null) {
+      extraInputTokens = STORED_CONTEXT_ALLOWANCE;
+    }
+  }
+  if (route === "embeddings" && body.stream === true) {
+    return fail(400, "invalid_request", "embeddings do not stream");
   }
   const stream = body.stream === true;
   // OpenAI `n`: the provider bills every choice, so the output allowance is per choice.
   let choices = 1;
-  if (kind === "openai" && body.n !== undefined && body.n !== null) {
+  if (route === "chat" && body.n !== undefined && body.n !== null) {
     if (typeof body.n !== "number" || !Number.isInteger(body.n) || body.n < 1 || body.n > 128) {
       return fail(400, "invalid_request", "n must be an integer from 1 to 128");
     }
@@ -245,6 +316,11 @@ export async function handleProxy(
       return fail(400, "invalid_request", "max_tokens must be a positive integer");
     }
     maxOutput = mt;
+  } else if (route === "embeddings") {
+    maxOutput = 0; // embeddings produce no output tokens
+  } else if (route === "responses") {
+    const v = body.max_output_tokens;
+    if (typeof v === "number" && Number.isInteger(v) && v > 0) maxOutput = v;
   } else {
     for (const field of ["max_completion_tokens", "max_tokens"]) {
       const v = body[field];
@@ -299,7 +375,7 @@ export async function handleProxy(
       return fail(400, "provider_not_configured", `No ${provider} credential is configured`);
     }
     if (provider === "openai") {
-      upstreamUrl = `${trimSlash(env.OPENAI_BASE_URL ?? "https://api.openai.com/v1")}/chat/completions`;
+      upstreamUrl = `${trimSlash(env.OPENAI_BASE_URL ?? "https://api.openai.com/v1")}${OPENAI_PATH[route]}`;
     } else if (provider === "anthropic") {
       upstreamUrl = `${trimSlash(env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com")}/v1/messages`;
     } else {
@@ -314,7 +390,7 @@ export async function handleProxy(
       }
       url.search = "";
       url.hash = "";
-      upstreamUrl = `${trimSlash(url.toString())}/chat/completions`;
+      upstreamUrl = `${trimSlash(url.toString())}${OPENAI_PATH[route]}`;
     }
     apiKey = await decryptSecret(cred.secret_enc, auth.workspaceId, env.VAULT_KEY);
   } catch (err) {
@@ -339,9 +415,14 @@ export async function handleProxy(
       model,
       provider: pricingProvider,
       promptPayload:
-        kind === "anthropic"
+        route === "messages"
           ? { system: body.system, messages, tools: body.tools }
-          : { messages, tools: body.tools },
+          : route === "chat"
+            ? { messages, tools: body.tools }
+            : route === "responses"
+              ? { instructions: body.instructions, input: body.input, tools: body.tools }
+              : { input: body.input },
+      extraInputTokens,
       // Per-choice limit times choices; null means the default allowance (also per choice).
       maxOutputTokens: (maxOutput ?? realPricing.DEFAULT_OUTPUT_ALLOWANCE) * choices,
     });
@@ -430,11 +511,14 @@ export async function handleProxy(
   // the same allowance the reservation was priced at. OpenAI's current field
   // is max_completion_tokens; other OpenAI-compatible hosts take max_tokens.
   // (Anthropic requires max_tokens, so it is always set.)
-  if (kind === "openai" && maxOutput === null) {
+  if (route === "chat" && maxOutput === null) {
     const field = provider === "openai" ? "max_completion_tokens" : "max_tokens";
     upstreamBody[field] = realPricing.DEFAULT_OUTPUT_ALLOWANCE;
   }
-  if (kind === "openai" && stream) {
+  if (route === "responses" && maxOutput === null) {
+    upstreamBody.max_output_tokens = realPricing.DEFAULT_OUTPUT_ALLOWANCE;
+  }
+  if (route === "chat" && stream) {
     const existing = isRecord(body.stream_options) ? body.stream_options : {};
     upstreamBody.stream_options = { ...existing, include_usage: true };
   }
@@ -572,7 +656,14 @@ export async function handleProxy(
     let usage: Usage | undefined;
     try {
       const payload: unknown = JSON.parse(payloadText);
-      usage = kind === "anthropic" ? extractAnthropicUsage(payload) : extractOpenAiUsage(payload);
+      usage =
+        route === "messages"
+          ? extractAnthropicUsage(payload)
+          : route === "responses"
+            ? extractResponsesUsage(payload)
+            : route === "embeddings"
+              ? extractEmbeddingsUsage(payload)
+              : extractOpenAiUsage(payload);
     } catch {
       usage = undefined;
     }
@@ -606,7 +697,12 @@ export async function handleProxy(
     ctx.waitUntil(finish(undefined, "stream_body_missing"));
     return fail(502, "upstream_error", "The upstream provider returned no stream");
   }
-  const collector = kind === "anthropic" ? anthropicCollector() : openAiCollector();
+  const collector =
+    route === "messages"
+      ? anthropicCollector()
+      : route === "responses"
+        ? responsesCollector()
+        : openAiCollector();
   const decoder = new TextDecoder();
   const ts = new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controllerOut) {

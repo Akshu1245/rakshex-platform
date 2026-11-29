@@ -36,21 +36,31 @@ const bareModel = (model: string): string => {
   return slash >= 0 ? m.slice(slash + 1) : m;
 };
 
+/**
+ * OpenAI embedding models (list price per 1M input tokens, no output). The
+ * catalog build keeps only chat models, so these are curated here; without
+ * them an embedding call would be priced at the unknown-model ceiling.
+ * Source: OpenAI pricing page (verify on change).
+ */
+const EMBEDDING_ROWS: [string, string, number, number, number | null][] = [
+  ["openai", "text-embedding-3-small", 0.02, 0, null],
+  ["openai", "text-embedding-3-large", 0.13, 0, null],
+  ["openai", "text-embedding-ada-002", 0.1, 0, null],
+];
+
 let rows: Row[] | null = null;
 const byProvider = new Map<string, Row[]>();
 
 /** Built on first use, once per isolate. */
 function load(): Row[] {
   if (rows) return rows;
-  const out: Row[] = new Array(catalogJson.rows.length);
+  const source = [
+    ...(catalogJson.rows as unknown as [string, string, number, number, number | null][]),
+    ...EMBEDDING_ROWS,
+  ];
+  const out: Row[] = new Array(source.length);
   let i = 0;
-  for (const r of catalogJson.rows as unknown as [
-    string,
-    string,
-    number,
-    number,
-    number | null,
-  ][]) {
+  for (const r of source) {
     const input = r[2];
     out[i++] = {
       provider: r[0],
@@ -134,9 +144,13 @@ export function worstCaseCostUsd(o: {
   provider: Provider | null;
   promptPayload: unknown;
   maxOutputTokens?: number | null;
+  /** Input the gateway cannot see (e.g. a stored conversation). Added to the estimate. */
+  extraInputTokens?: number;
 }): WorstCase {
   const price = priceForModel(o.model, o.provider);
-  const inputTokens = Math.ceil(JSON.stringify(o.promptPayload ?? "").length / 3);
+  const inputTokens =
+    Math.ceil(JSON.stringify(o.promptPayload ?? "").length / 3) +
+    Math.max(0, o.extraInputTokens ?? 0);
   const outputTokens = o.maxOutputTokens ?? DEFAULT_OUTPUT_ALLOWANCE;
   const inputRate =
     o.provider != null && norm(o.provider) === "anthropic"

@@ -73,7 +73,16 @@ Extra headers when they apply:
   so to enforce an agent cap, give that agent its own bound key
   (`--agent` in the setup script).
 
-Streaming works on both routes. Set `max_tokens` (or `max_completion_tokens`):
+Supported endpoints (all capped the same way):
+
+| Endpoint                    | Notes                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /v1/chat/completions` | OpenAI and OpenAI-compatible; streaming; `n` reserved per choice                                                                                                                                                                                                                                                                                           |
+| `POST /v1/responses`        | OpenAI Responses API; streaming. Function tools only: hosted tools (web search, file search, code interpreter, image generation, computer use, MCP) and `background: true` are refused with 400, because they are billed outside token usage. With `previous_response_id` or `conversation`, 128k extra input tokens are reserved (settled at real usage). |
+| `POST /v1/embeddings`       | OpenAI embeddings; no streaming                                                                                                                                                                                                                                                                                                                            |
+| `POST /v1/messages`         | Anthropic; streaming                                                                                                                                                                                                                                                                                                                                       |
+
+Streaming works on all chat routes. Set `max_tokens` (or `max_completion_tokens`):
 the gateway reserves the worst case from it.
 
 ## 2b. See your own caps and spend (partner, self-serve)

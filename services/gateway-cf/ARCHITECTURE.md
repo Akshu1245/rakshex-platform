@@ -10,6 +10,15 @@ otherwise.
 
 ## Request path
 
+Routes (`src/proxy/common.ts`, `Route`):
+
+| Endpoint                    | Notes                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /v1/chat/completions` | OpenAI and OpenAI-compatible; streaming; `n` reserved per choice                                                                                                                                                                                                                                                                                           |
+| `POST /v1/responses`        | OpenAI Responses API; streaming. Function tools only: hosted tools (web search, file search, code interpreter, image generation, computer use, MCP) and `background: true` are refused with 400, because they are billed outside token usage. With `previous_response_id` or `conversation`, 128k extra input tokens are reserved (settled at real usage). |
+| `POST /v1/embeddings`       | OpenAI embeddings; no streaming                                                                                                                                                                                                                                                                                                                            |
+| `POST /v1/messages`         | Anthropic; streaming                                                                                                                                                                                                                                                                                                                                       |
+
 ```
 client --> Worker (auth, price, proxy) --> provider (OpenAI / Anthropic / OpenAI-compatible)
                 |        ^
