@@ -160,6 +160,10 @@ All calls need `Authorization: Bearer <ADMIN_TOKEN>`.
   output limit from you, the gateway sets one (4,096 tokens), so a long answer
   cannot pass the cap. Set your own limit if you need longer answers.
 - Monthly caps reset on the first day of each UTC month.
+- Each gateway key may make at most 60 calls per minute; over that the gateway
+  answers 429 `rakshex_rate_limited` with `retry-after`. Use one key per
+  service if you need more.
+- Audit records are deleted after 90 days, leak reports after 365.
 - Prompts and replies are never stored; the audit keeps token counts, cost,
   model and decision.
 - Free plan limits: 100,000 Worker requests a day, 10 ms CPU per request, and D1's 100,000 rows written a day. Each gateway call writes about 2 D1 rows (the audit row and the key's last-used time), so D1 writes, not Worker requests, set the ceiling: about 50,000 calls a day (estimate, not measured).

@@ -49,6 +49,14 @@ export interface ProxyDeps {
   now(): number;
 }
 
+/**
+ * Calls per minute per gateway key, enforced in the workspace Durable Object
+ * during reserve. One runaway agent or leaked key must not use up the shared
+ * free-plan quota. (Cloudflare's rate-limiting binding was tried first: it did
+ * not limit at all in a 200-call live test, so it is not used.)
+ */
+export const RATE_LIMIT_PER_MINUTE = 60;
+
 export type Kind = "openai" | "anthropic";
 
 function defaultDeps(env: Env): ProxyDeps {
@@ -92,9 +100,11 @@ function errorResponse(
         ? "permission_error"
         : status === 413
           ? "request_too_large"
-          : status >= 400 && status < 500
-            ? "invalid_request_error"
-            : "api_error";
+          : status === 429
+            ? "rate_limit_error"
+            : status >= 400 && status < 500
+              ? "invalid_request_error"
+              : "api_error";
   return new Response(JSON.stringify({ type: "error", error: { type, message } }), {
     status,
     headers,
@@ -368,7 +378,14 @@ export async function handleProxy(
       keyId: auth.keyId,
       agentId,
       amountUsd: reservedUsd,
+      ratePerMinute: RATE_LIMIT_PER_MINUTE,
     });
+    if (!res.allowed && "rateLimited" in res) {
+      // No audit write: the point is to spend nothing on a flood.
+      const r429 = fail(429, "rakshex_rate_limited", res.reason, "rate_limit_error");
+      r429.headers.set("retry-after", String(res.retryAfterSec));
+      return r429;
+    }
     if (!res.allowed) {
       ctx.waitUntil(audit({ decision: "blocked", reason: res.reason }));
       if (res.alerts?.length) {

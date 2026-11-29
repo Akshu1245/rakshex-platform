@@ -102,6 +102,19 @@ public prefix), `secret` is 32 base62 chars. D1 stores only
 `SHA-256(secret)` as hex. Keys are high-entropy random strings, so a fast hash
 is correct (no password hashing). Compare hashes in constant time.
 
+## Rate limit and retention
+
+- Each gateway key: at most 60 calls per minute (`RATE_LIMIT_PER_MINUTE`),
+  counted in memory in the workspace Durable Object during `reserve`, so it is
+  exact under concurrency, costs no extra round trip and no storage write.
+  Over the limit: 429 `rakshex_rate_limited` with `retry-after`, no audit row,
+  no provider call. If the object is evicted the minute window restarts.
+  Cloudflare's rate-limiting binding was tried first and did not limit at all
+  in a 200-call live test (2026-11-29), so it is not used.
+  Live check: 80 rapid calls on one key gave exactly 60 admitted, 20 refused.
+- Daily cron `17 3 * * *` (`src/retention.ts`): audit rows deleted after 90
+  days, leak reports after 365, in bounded batches.
+
 ## Partner self-serve (`src/selfserve.ts`)
 
 `GET /v1/rakshex/budget` with the partner's gateway key returns only the caps

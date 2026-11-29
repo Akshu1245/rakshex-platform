@@ -86,6 +86,13 @@ function thresholdReached(spent: number, limit: number, warnPct: number): number
 }
 
 export class WorkspaceBudget extends DurableObject<Env> implements WorkspaceBudgetRpc {
+  /**
+   * Per-key call counts for the current minute. In memory: the object handles
+   * one request at a time, so the count is exact while it is loaded; if it is
+   * evicted the window simply restarts. No storage writes.
+   */
+  private rate = new Map<string, { minute: number; count: number }>();
+
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
@@ -168,6 +175,25 @@ export class WorkspaceBudget extends DurableObject<Env> implements WorkspaceBudg
     const period = periodOf(nowMs);
     const agentId = input.agentId ? input.agentId : null;
     const sql = this.ctx.storage.sql;
+
+    // Per-key rate limit, checked before any cap or write.
+    if (input.ratePerMinute !== undefined && input.ratePerMinute > 0) {
+      const minute = Math.floor(nowMs / 60_000);
+      const r = this.rate.get(input.keyId);
+      const count = r && r.minute === minute ? r.count : 0;
+      if (count >= input.ratePerMinute) {
+        return {
+          allowed: false,
+          rateLimited: true,
+          reason: `Rate limit: at most ${input.ratePerMinute} calls per minute per RaksHex key`,
+          retryAfterSec: Math.max(1, 60 - Math.floor((nowMs % 60_000) / 1000)),
+        };
+      }
+      this.rate.set(input.keyId, { minute, count: count + 1 });
+      if (this.rate.size > 10_000) {
+        for (const [k, v] of this.rate) if (v.minute !== minute) this.rate.delete(k);
+      }
+    }
 
     // Everything from here to the end of transactionSync is synchronous.
     const caps = sql

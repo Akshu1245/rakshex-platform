@@ -18,6 +18,8 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Daily data retention (src/retention.ts): audit 90 days, leak reports 365.
+  "triggers": { "crons": ["17 3 * * *"] },
   "durable_objects": {
     "bindings": [{ "name": "BUDGET", "class_name": "WorkspaceBudget" }]
   },

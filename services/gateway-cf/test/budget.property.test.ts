@@ -191,6 +191,8 @@ describe("WorkspaceBudget property", () => {
                   throw new Error("reserve exceeded a cap");
               });
             } else {
+              // The model never sets a rate, so a rate-limited answer is a bug.
+              if ("rateLimited" in res) throw new Error("unexpected rate limit");
               if (res.capId !== refusing!.id) throw new Error("wrong refusing cap");
               caps.forEach((c, i) => {
                 if ((c.spent.get(period) ?? 0) !== before[i])

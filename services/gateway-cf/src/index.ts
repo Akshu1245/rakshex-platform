@@ -9,6 +9,7 @@ import { handleAdmin } from "./admin/router";
 import { handleGithubLeaks } from "./leaks/github";
 import { handleSelfServeBudget } from "./selfserve";
 import { isConsolePath, preflight, withCors } from "./cors";
+import { runRetention } from "./retention";
 import { handleOwner } from "./owner/router";
 
 export { WorkspaceBudget } from "./budget/WorkspaceBudget";
@@ -58,5 +59,9 @@ export default {
     if (pathname.startsWith("/admin/v1/")) return handleAdmin(request, env, ctx);
 
     return json(404, { error: { message: "not found" } });
+  },
+
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runRetention(env));
   },
 } satisfies ExportedHandler<Env>;

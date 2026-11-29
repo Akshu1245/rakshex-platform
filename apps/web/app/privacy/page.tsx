@@ -45,10 +45,12 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-semibold text-white">Retention and sharing</h2>
             <p className="mt-3">
-              We keep beta data only to run the service and support you. There is no fixed
-              retention schedule yet: we keep access requests, workspaces and audit records until
-              you ask us to delete them or the private beta ends, and we will publish a schedule
-              before any paid plan. Our hosting providers are listed in the Subprocessor Register.
+              We keep beta data only to run the service and support you. Gateway audit records
+              (token counts, cost, model and the allow or block decision; never prompts or
+              replies) are deleted automatically after 90 days, and leaked-key reports after 365
+              days. Access requests and workspace settings are kept until you ask us to delete them
+              or the private beta ends. Our hosting providers are listed in the Subprocessor
+              Register.
             </p>
           </section>
           <section>

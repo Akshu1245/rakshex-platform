@@ -38,7 +38,7 @@ const anthropic = new Anthropic({
 });</code></pre>
 
       <h2 id="set-cap">3. Set a hard cap</h2>
-      <p>When your workspace is approved you also get an <strong>owner token</strong> (<code>rkxo_...</code>). Keep it for the account owner only; never put it in an app. Set or change a cap with it:</p>
+      <p>When your workspace is approved you also get an <strong>owner token</strong> (<code>rkxo_...</code>). Keep it for the account owner only; never put it in an app. The simplest way: sign in at <a href="/console">rakshex.in/console</a> with it and set the cap there. Or use the API:</p>
       <pre><code>curl -X PUT https://rakshex-gateway.rakshex.workers.dev/v1/rakshex/workspace/caps \
   -H "Authorization: Bearer $RAKSHEX_OWNER_TOKEN" -H "content-type: application/json" \
   -d '{"scope":"workspace","scopeId":null,"limitUsd":50}'</code></pre>
@@ -60,8 +60,10 @@ Content-Type: application/json
 }</code></pre>
       <p>The provider is never called for a refused request, so it costs nothing. On <code>/v1/messages</code> the refusal uses Anthropic's error format: HTTP 403 with <code>{"type":"error","error":{"type":"permission_error",...}}</code>.</p>
 
-      <h2 id="limits">Honest limit</h2>
+      <h2 id="limits">Honest limits</h2>
       <p>Only calls routed through the RaksHex gateway are capped. Calls made directly to a provider are not metered or blocked.</p>
+      <p>Each gateway key can make at most 60 calls per minute. Over that, the gateway answers HTTP 429 with a <code>retry-after</code> header and code <code>rakshex_rate_limited</code>, before any spend. If your app needs more, use one key per service or ask us.</p>
+      <p>If you send no output limit, the gateway sets one (4,096 tokens) so a long answer cannot pass your cap. Set your own <code>max_tokens</code> for longer answers.</p>
     `,
   },
 

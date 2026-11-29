@@ -29,6 +29,8 @@ export interface ReserveInput {
   keyId: string;
   agentId: string | null;
   amountUsd: number;
+  /** Calls per minute allowed for this key; omitted means no limit. */
+  ratePerMinute?: number;
   /** Test hook: epoch ms. Production omits it. */
   now?: number;
 }
@@ -42,7 +44,8 @@ export type ReserveResult =
       scope: CapScope;
       /** One-time 100% alert, claimed the first time this cap blocks a call in a period. */
       alerts?: ThresholdAlert[];
-    };
+    }
+  | { allowed: false; rateLimited: true; reason: string; retryAfterSec: number };
 
 export interface SettleInput {
   reservationId: string;
