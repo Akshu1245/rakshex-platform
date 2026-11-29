@@ -41,8 +41,8 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-1 text-sm text-neutral-400">
                   Founder:{" "}
-                  <a href="mailto:akshaykammar31@gmail.com" className="text-[#14B8A6] hover:underline">
-                    akshaykammar31@gmail.com
+                  <a href="mailto:akshay@rakshex.in" className="text-[#14B8A6] hover:underline">
+                    akshay@rakshex.in
                   </a>
                 </p>
               </div>

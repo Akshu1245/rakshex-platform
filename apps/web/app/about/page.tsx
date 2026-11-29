@@ -117,8 +117,8 @@ export default function AboutPage() {
               <a href="mailto:rakshex@gmail.com" className="rx-btn rx-btn-secondary rx-btn-sm">
                 <Mail aria-hidden="true" /> rakshex@gmail.com
               </a>
-              <a href="mailto:akshaykammar31@gmail.com" className="rx-btn rx-btn-ghost rx-btn-sm">
-                akshaykammar31@gmail.com
+              <a href="mailto:akshay@rakshex.in" className="rx-btn rx-btn-ghost rx-btn-sm">
+                akshay@rakshex.in
               </a>
             </div>
           </div>

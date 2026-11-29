@@ -374,12 +374,12 @@ export default function RootHomePage() {
         <div className="rx-home-founder grid gap-8 border-y border-white/[0.09] py-9 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <p className="rx-eyebrow">Built in Bengaluru</p>
-            <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">A small team. A serious problem.</h2>
+            <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">One founder. A serious problem.</h2>
             <p className="mt-2 text-sm text-neutral-400">Early-stage · Private beta</p>
           </div>
           <div>
             <p className="max-w-2xl text-sm leading-7 text-neutral-300">RaksHex is being built by its founder, K S Akshay, in Bengaluru, India. We&apos;re early, we&apos;re building in public, and we keep product claims tied to what works today.</p>
-            <a href="mailto:akshaykammar31@gmail.com" className="rx-link mt-5">Talk to the founder <ArrowRight aria-hidden="true" /></a>
+            <a href="mailto:akshay@rakshex.in" className="rx-link mt-5">Talk to the founder <ArrowRight aria-hidden="true" /></a>
           </div>
         </div>
       </section>
