@@ -8,7 +8,8 @@ import { handleMessages } from "./proxy/anthropic";
 import { handleAdmin } from "./admin/router";
 import { handleGithubLeaks } from "./leaks/github";
 import { handleSelfServeBudget } from "./selfserve";
-import { OWNER_PREFIX, handleOwner } from "./owner/router";
+import { isConsolePath, preflight, withCors } from "./cors";
+import { handleOwner } from "./owner/router";
 
 export { WorkspaceBudget } from "./budget/WorkspaceBudget";
 
@@ -25,6 +26,18 @@ export default {
 
     if (pathname === "/health" && request.method === "GET") return json(200, { ok: true });
 
+    // Browser console on rakshex.in: CORS on the self-serve routes only.
+    if (isConsolePath(pathname)) {
+      if (request.method === "OPTIONS") return preflight(request);
+      const res =
+        pathname === "/v1/rakshex/budget"
+          ? request.method === "GET"
+            ? await handleSelfServeBudget(request, env, ctx)
+            : json(405, { error: { message: "method not allowed" } })
+          : await handleOwner(request, env, ctx);
+      return withCors(request, res);
+    }
+
     if (pathname === "/v1/chat/completions") {
       if (request.method !== "POST") return json(405, { error: { message: "method not allowed" } });
       return handleChatCompletions(request, env, ctx);
@@ -34,15 +47,6 @@ export default {
       if (request.method !== "POST")
         return json(405, { type: "error", error: { message: "method not allowed" } });
       return handleMessages(request, env, ctx);
-    }
-
-    if (pathname === "/v1/rakshex/budget") {
-      if (request.method !== "GET") return json(405, { error: { message: "method not allowed" } });
-      return handleSelfServeBudget(request, env, ctx);
-    }
-
-    if (pathname === OWNER_PREFIX || pathname.startsWith(`${OWNER_PREFIX}/`)) {
-      return handleOwner(request, env, ctx);
     }
 
     // GitHub secret scanning partner program: leaked gateway keys.
