@@ -77,12 +77,12 @@ const THREE_PARTS = [
     num: "03",
     name: "Leaked-key alerts",
     icon: KeyRound,
-    status: "In development",
+    status: "Partly live",
     statusClass: "rx-status-dev",
     summary:
-      "Leaked-key scanning is in development. RaksHex gateway-key revocation is available.",
+      "A RaksHex key found in public code is revoked automatically once GitHub enrolls RaksHex in secret scanning. You can also revoke a key yourself at any time.",
     bullets: [
-      "Planned CLI scans for browser-exposed keys and API retirement risks.",
+      "The CLI scans built bundles for browser-exposed keys and checks API retirement risks.",
       "Revoking a RaksHex key stops traffic routed through RaksHex.",
       "Provider-side keys remain under your control and must be revoked separately.",
     ],
@@ -106,7 +106,7 @@ const HONEST_LIMITS = [
   },
   {
     title: "Private beta & unpublished packages",
-    body: "Built by an early-stage team in Bengaluru, India. The CLI and SDK are not yet published to npm. Access is by request, with no third-party security certifications yet.",
+    body: "Built by an early-stage founder in Bengaluru, India. The current CLI and SDK are not yet published. Access is by request, with no third-party security certifications yet.",
   },
 ] as const;
 
@@ -236,7 +236,7 @@ export default function RootHomePage() {
               </Link>
             </div>
             <p className="mt-4 text-xs leading-5 text-neutral-500">
-              SDK packages are not yet published. Access is currently by request.
+              The current CLI and SDK are not yet published. Access is currently by request.
             </p>
             <div className="rx-home-proof mt-8" aria-label="Product principles">
               <span><CheckCircle2 aria-hidden="true" /> Pre-call spend checks</span>
@@ -347,7 +347,7 @@ export default function RootHomePage() {
             <div className="rx-home-tool-command"><KeyRound aria-hidden="true" /><code>rakshex secrets --bundle</code></div>
             <h3 className="mt-5 text-lg font-semibold text-white">Built-bundle secret scan</h3>
             <p className="mt-2 max-w-lg text-sm leading-6 text-neutral-400">Check browser-bound build output for accidentally exposed provider and platform keys before you deploy.</p>
-            <p className="rx-home-tool-note mt-5">CLI availability is limited · package not yet published</p>
+            <p className="rx-home-tool-note mt-5">Current CLI version not yet published · available on request</p>
           </article>
         </div>
       </section>
@@ -378,7 +378,7 @@ export default function RootHomePage() {
             <p className="mt-2 text-sm text-neutral-400">Early-stage · Private beta</p>
           </div>
           <div>
-            <p className="max-w-2xl text-sm leading-7 text-neutral-300">RaksHex is being built by Akshay Kammar and team in Bengaluru, India. We&apos;re early, we&apos;re building in public, and we keep product claims tied to what works today.</p>
+            <p className="max-w-2xl text-sm leading-7 text-neutral-300">RaksHex is being built by its founder, K S Akshay, in Bengaluru, India. We&apos;re early, we&apos;re building in public, and we keep product claims tied to what works today.</p>
             <a href="mailto:akshaykammar31@gmail.com" className="rx-link mt-5">Talk to the founder <ArrowRight aria-hidden="true" /></a>
           </div>
         </div>

@@ -59,20 +59,25 @@ describe("homepage and public shell", () => {
     render(<Home />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /Cap what your code spends on APIs/i }),
+      screen.getByRole("heading", { level: 1, name: /Put a hard limit on\s*API spend/i }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /^Request access/i })[0]).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: /^Request private beta/i })[0]).toHaveAttribute(
       "href",
       "/waitlist",
     );
-    expect(screen.getAllByRole("link", { name: /See the demo/i })[0]).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: /Explore the demo/i })[0]).toHaveAttribute(
       "href",
       "/demo",
     );
     expect(screen.getAllByText(/x-rakshex-agent-id/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Private beta/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/^Prototype$/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/^In development$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/^Partly live$/).length).toBeGreaterThanOrEqual(1);
+    // Accuracy guards: the CLI scans exist, and an old CLI version is on npm.
+    expect(screen.queryByText(/Planned CLI scans/i)).toBeNull();
+    expect(screen.queryByText(/not yet published to npm/i)).toBeNull();
+    // The hero illustration must stay labelled as simulated.
+    expect(screen.getAllByText(/Simulated/i).length).toBeGreaterThanOrEqual(1);
     expect(
       screen.getAllByText(/Only calls routed through the RaksHex gateway are capped/i).length,
     ).toBeGreaterThanOrEqual(1);
