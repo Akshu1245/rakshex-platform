@@ -89,6 +89,8 @@ export interface FakeBudget extends WorkspaceBudgetRpc {
 export function fakeBudget(
   opts: {
     refuse?: string;
+    /** Alerts returned with a refusal (the one-time 100% "blocked" alert). */
+    blockAlerts?: ThresholdAlert[];
     alerts?: ThresholdAlert[];
     onSettle?: () => Promise<void>;
   } = {},
@@ -101,7 +103,13 @@ export function fakeBudget(
       b.events.push("reserve");
       b.reserves.push(input);
       if (opts.refuse) {
-        return { allowed: false, reason: opts.refuse, capId: "cap1", scope: "workspace" };
+        return {
+          allowed: false,
+          reason: opts.refuse,
+          capId: "cap1",
+          scope: "workspace",
+          ...(opts.blockAlerts ? { alerts: opts.blockAlerts } : {}),
+        };
       }
       return {
         allowed: true,

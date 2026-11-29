@@ -196,6 +196,16 @@ describe("WorkspaceBudget property", () => {
                 if ((c.spent.get(period) ?? 0) !== before[i])
                   throw new Error("denied reserve changed state");
               });
+              // A refusal claims the 100% alert for that cap, once per period.
+              const r = refusing!;
+              const firstBlock = (r.alerted.get(period) ?? 0) < 100;
+              const sent = (res.alerts ?? []).map(
+                (x) => `${x.capId}:${x.thresholdPct}:${x.trigger}`,
+              );
+              const want = firstBlock ? [`${r.id}:100:blocked`] : [];
+              if (JSON.stringify(sent) !== JSON.stringify(want))
+                throw new Error(`block alerts ${JSON.stringify(sent)} != ${JSON.stringify(want)}`);
+              if (firstBlock) r.alerted.set(period, 100);
             }
           } else {
             if (open.length === 0) continue;

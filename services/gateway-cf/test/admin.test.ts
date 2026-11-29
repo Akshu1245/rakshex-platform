@@ -111,9 +111,7 @@ async function jsonOf<T = Record<string, unknown>>(res: Response): Promise<T> {
 }
 
 async function createWorkspace(name = "Acme AI"): Promise<string> {
-  const res = await callAdmin(
-    adminReq("/admin/v1/workspaces", { method: "POST", body: { name } }),
-  );
+  const res = await callAdmin(adminReq("/admin/v1/workspaces", { method: "POST", body: { name } }));
   expect(res.status).toBe(201);
   const data = await jsonOf<{ id: string; name: string }>(res);
   return data.id;
@@ -130,7 +128,9 @@ beforeEach(async () => {
 
 describe("admin auth, routing, and body limits", () => {
   it("rejects missing, malformed, and wrong bearer tokens with 401 and no details", async () => {
-    const missing = await callAdmin(adminReq("/admin/v1/workspaces", { method: "POST", auth: null, body: { name: "x" } }));
+    const missing = await callAdmin(
+      adminReq("/admin/v1/workspaces", { method: "POST", auth: null, body: { name: "x" } }),
+    );
     expect(missing.status).toBe(401);
     expect(await jsonOf(missing)).toEqual({ error: "unauthorized" });
 
@@ -172,11 +172,15 @@ describe("admin auth, routing, and body limits", () => {
     const unknown = await callAdmin(adminReq("/admin/v1/does-not-exist"));
     expect(unknown.status).toBe(404);
 
-    const wrongMethodCollection = await callAdmin(adminReq("/admin/v1/workspaces", { method: "GET" }));
+    const wrongMethodCollection = await callAdmin(
+      adminReq("/admin/v1/workspaces", { method: "GET" }),
+    );
     expect(wrongMethodCollection.status).toBe(405);
     expect(wrongMethodCollection.headers.get("allow")).toBe("POST");
 
-    const wrongMethodItem = await callAdmin(adminReq("/admin/v1/workspaces/ws_123", { method: "POST", body: {} }));
+    const wrongMethodItem = await callAdmin(
+      adminReq("/admin/v1/workspaces/ws_123", { method: "POST", body: {} }),
+    );
     expect(wrongMethodItem.status).toBe(405);
     expect(wrongMethodItem.headers.get("allow")).toBe("GET");
   });
@@ -710,24 +714,94 @@ describe("usage aggregation and parameter binding", () => {
       env.DB.prepare(
         `INSERT INTO audit (workspace_id, request_id, key_id, agent_id, provider, model, decision, actual_usd, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(wsId, "req_1", "key123456789", "agent-a", "openai", "gpt-4o", "allowed", 1.25, 100, 50, 20, 0, inCurrentMonth),
+      ).bind(
+        wsId,
+        "req_1",
+        "key123456789",
+        "agent-a",
+        "openai",
+        "gpt-4o",
+        "allowed",
+        1.25,
+        100,
+        50,
+        20,
+        0,
+        inCurrentMonth,
+      ),
       env.DB.prepare(
         `INSERT INTO audit (workspace_id, request_id, key_id, agent_id, provider, model, decision, actual_usd, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(wsId, "req_2", "key123456789", "agent-a", "openai", evilModel, "allowed", 0.75, 40, 10, 0, 0, inCurrentMonth),
+      ).bind(
+        wsId,
+        "req_2",
+        "key123456789",
+        "agent-a",
+        "openai",
+        evilModel,
+        "allowed",
+        0.75,
+        40,
+        10,
+        0,
+        0,
+        inCurrentMonth,
+      ),
       env.DB.prepare(
         `INSERT INTO audit (workspace_id, request_id, key_id, agent_id, provider, model, decision, actual_usd, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(wsId, "req_3", "key123456789", null, "anthropic", "claude-sonnet", "blocked", 0, 0, 0, 0, 0, inCurrentMonth),
+      ).bind(
+        wsId,
+        "req_3",
+        "key123456789",
+        null,
+        "anthropic",
+        "claude-sonnet",
+        "blocked",
+        0,
+        0,
+        0,
+        0,
+        0,
+        inCurrentMonth,
+      ),
       env.DB.prepare(
         `INSERT INTO audit (workspace_id, request_id, key_id, agent_id, provider, model, decision, actual_usd, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(wsId, "req_4", "key123456789", "agent-b", "openai", "gpt-4o", "errored", 0.1, 10, 0, 0, 5, prevMonth),
+      ).bind(
+        wsId,
+        "req_4",
+        "key123456789",
+        "agent-b",
+        "openai",
+        "gpt-4o",
+        "errored",
+        0.1,
+        10,
+        0,
+        0,
+        5,
+        prevMonth,
+      ),
       // Different workspace row inside current month must be excluded
       env.DB.prepare(
         `INSERT INTO audit (workspace_id, request_id, key_id, agent_id, provider, model, decision, actual_usd, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(otherWs, "req_5", "key999999999", "agent-x", "openai", "gpt-4o", "allowed", 99.0, 999, 999, 0, 0, inCurrentMonth),
+      ).bind(
+        otherWs,
+        "req_5",
+        "key999999999",
+        "agent-x",
+        "openai",
+        "gpt-4o",
+        "allowed",
+        99.0,
+        999,
+        999,
+        0,
+        0,
+        inCurrentMonth,
+      ),
     ]);
 
     // Default window = current UTC month (excludes prevMonth and otherWs)
@@ -738,7 +812,13 @@ describe("usage aggregation and parameter binding", () => {
         requests: number;
         decisions: { allowed: number; blocked: number; errored: number };
         actualUsd: number;
-        tokens: { input: number; output: number; cacheRead: number; cacheWrite: number; total: number };
+        tokens: {
+          input: number;
+          output: number;
+          cacheRead: number;
+          cacheWrite: number;
+          total: number;
+        };
       };
       byModel: Array<{ model: string; requests: number; actualUsd: number }>;
       byAgent: Array<{ agentId: string | null; requests: number; actualUsd: number }>;
@@ -762,7 +842,9 @@ describe("usage aggregation and parameter binding", () => {
     expect(defaultUsage.byAgent).toHaveLength(2);
 
     // Explicit window covering both months
-    const fromIso = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString();
+    const fromIso = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1),
+    ).toISOString();
     const toIso = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
     const wideRes = await callAdmin(
       adminReq(
@@ -800,9 +882,7 @@ describe("usage aggregation and parameter binding", () => {
     expect(missingUsage.status).toBe(404);
 
     // Bad query parameters
-    const badDate = await callAdmin(
-      adminReq(`/admin/v1/workspaces/${wsId}/usage?from=2026-02-31`),
-    );
+    const badDate = await callAdmin(adminReq(`/admin/v1/workspaces/${wsId}/usage?from=2026-02-31`));
     expect(badDate.status).toBe(400);
 
     const reversedRange = await callAdmin(

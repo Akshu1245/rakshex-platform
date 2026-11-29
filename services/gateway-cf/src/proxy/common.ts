@@ -220,6 +220,14 @@ export async function handleProxy(
     return fail(400, "invalid_request", "messages must be a non-empty array (max 1000)");
   }
   const stream = body.stream === true;
+  // OpenAI `n`: the provider bills every choice, so the output allowance is per choice.
+  let choices = 1;
+  if (kind === "openai" && body.n !== undefined && body.n !== null) {
+    if (typeof body.n !== "number" || !Number.isInteger(body.n) || body.n < 1 || body.n > 128) {
+      return fail(400, "invalid_request", "n must be an integer from 1 to 128");
+    }
+    choices = body.n;
+  }
   let maxOutput: number | null = null;
   if (kind === "anthropic") {
     const mt = body.max_tokens;
@@ -324,7 +332,8 @@ export async function handleProxy(
         kind === "anthropic"
           ? { system: body.system, messages, tools: body.tools }
           : { messages, tools: body.tools },
-      maxOutputTokens: maxOutput,
+      // Per-choice limit times choices; null means the default allowance (also per choice).
+      maxOutputTokens: (maxOutput ?? realPricing.DEFAULT_OUTPUT_ALLOWANCE) * choices,
     });
     if (!Number.isFinite(worst.costUsd) || worst.costUsd < 0) throw new Error("bad estimate");
     reservedUsd = worst.costUsd;
@@ -362,6 +371,9 @@ export async function handleProxy(
     });
     if (!res.allowed) {
       ctx.waitUntil(audit({ decision: "blocked", reason: res.reason }));
+      if (res.alerts?.length) {
+        ctx.waitUntil(sendThresholdAlerts(env, auth.workspaceId, res.alerts, deps.fetch));
+      }
       return fail(403, "rakshex_budget_blocked", res.reason, "policy_error");
     }
     reservationId = res.reservationId;
@@ -396,6 +408,15 @@ export async function handleProxy(
 
   // 6. Build and send the upstream request.
   const upstreamBody: Record<string, unknown> = { ...body };
+  // Hard ceiling per call: with no output limit from the client, the provider
+  // could answer past the reservation and the spend would pass the cap. Send
+  // the same allowance the reservation was priced at. OpenAI's current field
+  // is max_completion_tokens; other OpenAI-compatible hosts take max_tokens.
+  // (Anthropic requires max_tokens, so it is always set.)
+  if (kind === "openai" && maxOutput === null) {
+    const field = provider === "openai" ? "max_completion_tokens" : "max_tokens";
+    upstreamBody[field] = realPricing.DEFAULT_OUTPUT_ALLOWANCE;
+  }
   if (kind === "openai" && stream) {
     const existing = isRecord(body.stream_options) ? body.stream_options : {};
     upstreamBody.stream_options = { ...existing, include_usage: true };
@@ -559,6 +580,10 @@ export async function handleProxy(
   }
 
   // Streaming: bytes pass through unchanged; usage is read from a side copy.
+  // The upstream timeout covers only the wait for the first response. A long
+  // stream that is still sending must not be cut at 120 s; it ends when the
+  // provider finishes or the client disconnects.
+  clearTimeout(timer);
   if (!upstream.body) {
     clearTimeout(timer);
     ctx.waitUntil(finish(undefined, "stream_body_missing"));

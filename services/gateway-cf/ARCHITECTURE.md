@@ -1,8 +1,8 @@
 # gateway-cf: Budget Lock on Cloudflare (free plan)
 
 Budget Lock runs as one Cloudflare Worker with one Durable Object per workspace
-and one D1 database. Everything fits the Workers free plan: 100,000 requests a
-day, 10 ms CPU per request, SQLite-backed Durable Objects, D1.
+and one D1 database, on the Workers free plan (SQLite-backed Durable Objects,
+D1). Free plan limits: 100,000 Worker requests a day, 10 ms CPU per request, and D1's 100,000 rows written a day. Each gateway call writes about 2 D1 rows (the audit row and the key's last-used time), so D1 writes, not Worker requests, set the ceiling: about 50,000 calls a day (estimate, not measured).
 
 The TypeScript gateway in `apps/api/services/gateway/` stays in the repo as the
 reference implementation. Behaviour here must match it unless this file says
@@ -27,6 +27,9 @@ client --> Worker (auth, price, proxy) --> provider (OpenAI / Anthropic / OpenAI
    Load and decrypt the workspace's credential for that provider (D1 + vault).
 4. Agent id: header `x-rakshex-agent-id`. A key bound to an agent may only send
    that agent id (or none, which means the bound agent). Otherwise 403.
+   An UNBOUND key that omits the header has no agent, so agent caps do not
+   apply to that call (workspace and key caps still do). To enforce an agent
+   cap, issue the agent its own key bound to that agent id.
 5. Price the worst case (`src/pricing`). Reserve it in the workspace's
    Durable Object. Refused: 403 before any provider call.
    - OpenAI shape: `{"error":{"message","type":"policy_error","param":null,"code":"rakshex_budget_blocked"}}`
@@ -53,10 +56,20 @@ client --> Worker (auth, price, proxy) --> provider (OpenAI / Anthropic / OpenAI
   cheaply.
 - Anthropic: the reservation prices the prompt at the cache-write rate (1.25x
   input), because a client can mark any part of it as a cache write.
-- Spend can pass a cap only by settle overshoot (a call with no output limit
-  costs more than reserved). It is charged after the call.
+- Every call has an output ceiling. If an OpenAI-route client sends no
+  `max_tokens` / `max_completion_tokens`, the gateway sends the priced
+  allowance (4,096 tokens) itself: `max_completion_tokens` to OpenAI,
+  `max_tokens` to openai_compatible hosts. Anthropic requires `max_tokens`.
+  OpenAI `n` reserves the output allowance once per choice. So a call cannot
+  be billed past its reservation by a long answer. Remaining overshoot risk:
+  a provider that ignores the limit, or reasoning-token billing above it
+  (not observed; settled after the call if it happens).
 - Threshold alerts at 50, 80, 100 and the cap's warn percent, once per period
-  per cap. Reaching 100 also blocks.
+  per cap. Spend stops just under a cap (the next reservation is refused), so
+  100 is also sent, with `"trigger":"blocked"`, the first time a cap refuses
+  a call in a period.
+- The 120 s upstream timeout covers only the wait for the provider's first
+  response. A stream that is still sending is not cut.
 - Caps apply only to traffic through this gateway. Never claim otherwise.
 
 ## Modules and owners (do not edit another owner's files)
@@ -171,6 +184,9 @@ not a strict race test (admitted calls are released when the provider rejects
 the dummy key, so a slot can be reused mid-burst); it checks that spend returns
 to exactly $0 with nothing leaked. The strict live test now exists:
 `scripts/live-provider-test.mjs` with a real Groq key on 2026-11-29 passed 9/9.
-12 concurrent real calls against a cap with room for exactly 3 admitted exactly
-3; the 9 refused calls never reached the provider; spend equalled the real cost
-of the admitted calls; streaming was charged its real cost.
+12 concurrent real calls against a cap with room for 3: the run printed 3
+admitted and 9 refused, but the script asserted only "spend stays within the
+cap", not "exactly 3" (it does now; not re-run). Treat the 30-way workerd test
+above as the proof of the race property. Refused calls never reached the
+provider; spend equalled the real cost of the admitted calls; streaming was
+charged its real cost.

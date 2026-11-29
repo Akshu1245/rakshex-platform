@@ -35,7 +35,14 @@ export interface ReserveInput {
 
 export type ReserveResult =
   | { allowed: true; reservationId: string; reservedUsd: number; period: string }
-  | { allowed: false; reason: string; capId: string; scope: CapScope };
+  | {
+      allowed: false;
+      reason: string;
+      capId: string;
+      scope: CapScope;
+      /** One-time 100% alert, claimed the first time this cap blocks a call in a period. */
+      alerts?: ThresholdAlert[];
+    };
 
 export interface SettleInput {
   reservationId: string;
@@ -51,6 +58,8 @@ export interface ThresholdAlert {
   spentUsd: number;
   limitUsd: number;
   period: string;
+  /** "blocked": sent because a call was refused at this cap, not because spend reached it. */
+  trigger?: "spend" | "blocked";
 }
 
 export interface SettleResult {

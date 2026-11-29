@@ -69,7 +69,9 @@ Extra headers when they apply:
 - `x-rakshex-provider: openai_compatible` for a Groq-style workspace. The
   gateway does not guess the provider; without the header it uses OpenAI.
 - `x-rakshex-agent-id: <id>` to apply an agent cap. A key bound to an agent may
-  only send that id.
+  only send that id. An unbound key that omits the header skips agent caps,
+  so to enforce an agent cap, give that agent its own bound key
+  (`--agent` in the setup script).
 
 Streaming works on both routes. Set `max_tokens` (or `max_completion_tokens`):
 the gateway reserves the worst case from it.
@@ -154,14 +156,13 @@ All calls need `Authorization: Bearer <ADMIN_TOKEN>`.
 
 - Only calls routed through the gateway are capped. Direct calls to a provider
   are not.
-- A call is reserved at its worst case and settled at the real cost. If the
-  provider bills more than reserved (no output limit), the extra is charged
-  after the call, so spend can pass a cap by that one call.
+- A call is reserved at its worst case and settled at the real cost. With no
+  output limit from you, the gateway sets one (4,096 tokens), so a long answer
+  cannot pass the cap. Set your own limit if you need longer answers.
 - Monthly caps reset on the first day of each UTC month.
 - Prompts and replies are never stored; the audit keeps token counts, cost,
   model and decision.
-- Free plan: 100,000 Worker requests a day and 10 ms CPU per request. One
-  gateway call uses about 1 Worker request and 2 Durable Object calls.
+- Free plan limits: 100,000 Worker requests a day, 10 ms CPU per request, and D1's 100,000 rows written a day. Each gateway call writes about 2 D1 rows (the audit row and the key's last-used time), so D1 writes, not Worker requests, set the ceiling: about 50,000 calls a day (estimate, not measured).
 - Revoking the RaksHex key stops traffic at once. The partner's provider key
   (OpenAI, Anthropic) never leaves the vault, so it is not exposed by a leaked
   RaksHex key.

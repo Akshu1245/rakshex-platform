@@ -197,11 +197,35 @@ export class WorkspaceBudget extends DurableObject<Env> implements WorkspaceBudg
       if (amount > 0 && after > cap.limit_usd + EPS) {
         const scope = cap.scope as CapScope;
         const who = scope === "workspace" ? "workspace" : `${scope} ${cap.scope_id}`;
+        // The cap is in effect reached: spend stops just under the limit, so
+        // the 100% threshold would otherwise almost never fire. Claim it once
+        // per period, the first time this cap refuses a call.
+        const alerts: ThresholdAlert[] = [];
+        if ((counter?.alerted_pct ?? 0) < 100) {
+          sql.exec(
+            `INSERT INTO counters (cap_id, period, spent_usd, alerted_pct) VALUES (?, ?, ?, 100)
+             ON CONFLICT (cap_id, period) DO UPDATE SET alerted_pct = 100`,
+            cap.id,
+            period,
+            spent,
+          );
+          alerts.push({
+            capId: cap.id,
+            scope,
+            scopeId: scope === "workspace" ? null : cap.scope_id,
+            thresholdPct: 100,
+            spentUsd: spent,
+            limitUsd: cap.limit_usd,
+            period,
+            trigger: "blocked",
+          });
+        }
         return {
           allowed: false,
           reason: `Budget Lock: ${who} cap of $${cap.limit_usd} would be exceeded ($${spent} spent this month)`,
           capId: cap.id,
           scope,
+          alerts,
         };
       }
       next.push({ cap, spent: after });
