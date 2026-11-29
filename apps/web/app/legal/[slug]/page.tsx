@@ -3,6 +3,8 @@ import { LegalDocumentPage } from "@/components/legal/LegalDocumentPage";
 import { getLegalDocument, LEGAL_SLUGS } from "@/lib/legalPack";
 
 export const dynamic = "force-static";
+// Only the pre-built documents exist; any other slug is a plain 404 (it was a 500).
+export const dynamicParams = false;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
