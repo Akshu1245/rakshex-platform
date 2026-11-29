@@ -1,0 +1,61 @@
+name: Uptime (live services)
+
+# Free uptime check (public repo: Actions minutes are free). Every 15 minutes
+# it checks the live gateway, the website and the access API. A failed run
+# makes GitHub email the repo owner; the run log says which check failed.
+# It only uses unauthenticated requests and fake, well-formed tokens: it never
+# needs or sees a real secret.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Live checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check gateway, site and access API
+        env:
+          GW: https://rakshex-gateway.rakshex.workers.dev
+          SITE: https://www.rakshex.in
+          ACCESS: https://rakshex-access-api.rakshex.workers.dev
+        run: |
+          set -u
+          fail=0
+          # expect <name> <expected status> <curl args...>
+          expect() {
+            name="$1"; want="$2"; shift 2
+            got=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 5 "$@" || echo 000)
+            if [ "$got" = "$want" ]; then echo "PASS  $name ($got)"; else echo "FAIL  $name: expected $want, got $got"; fail=1; fi
+          }
+          FAKE_OWNER="rkxo_AAAAAAAAAAAA_$(printf 'B%.0s' $(seq 32))"
+          FAKE_KEY="rkx_AAAAAAAAAAAA_$(printf 'B%.0s' $(seq 32))"
+
+          expect "gateway health"                    200 "$GW/health"
+          # Well-formed fake tokens make the gateway query D1, so a 401 proves
+          # the database path works (a D1 outage would be a 5xx).
+          expect "gateway owner API reaches D1"      401 -H "authorization: Bearer $FAKE_OWNER" "$GW/v1/rakshex/workspace/caps"
+          expect "gateway proxy auth reaches D1"     401 -X POST -H "authorization: Bearer $FAKE_KEY" -H "content-type: application/json" -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}' "$GW/v1/chat/completions"
+          expect "gateway CORS for the console"      204 -X OPTIONS -H "origin: https://www.rakshex.in" -H "access-control-request-method: GET" "$GW/v1/rakshex/workspace/caps"
+          expect "website home"                      200 "$SITE/"
+          expect "website console"                   200 "$SITE/console"
+          expect "website waitlist"                  200 "$SITE/waitlist"
+          expect "access API accepts the site"       204 -X OPTIONS -H "origin: https://www.rakshex.in" -H "access-control-request-method: POST" -H "access-control-request-headers: content-type" "$ACCESS/v1/access-requests"
+
+          # The site must keep allowing the browser to reach both APIs (a CSP
+          # regression silently broke every waitlist sign-up once).
+          csp=$(curl -sI --max-time 20 "$SITE/waitlist" | tr -d '\r' | grep -i '^content-security-policy:' || true)
+          for host in "$GW" "$ACCESS"; do
+            if echo "$csp" | grep -q "$host"; then echo "PASS  site CSP allows $host"; else echo "FAIL  site CSP does not allow $host"; fail=1; fi
+          done
+
+          exit $fail
