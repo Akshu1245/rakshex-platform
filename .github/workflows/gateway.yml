@@ -1,0 +1,41 @@
+name: Gateway (Budget Lock, Cloudflare)
+
+on:
+  push:
+    branches: [main]
+    paths: ["services/gateway-cf/**", ".github/workflows/gateway.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["services/gateway-cf/**", ".github/workflows/gateway.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: gateway-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gateway:
+    name: Gateway typecheck and tests (workerd)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/gateway-cf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/gateway-cf/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit -p .
+      - name: Tests (real D1 and Durable Objects in workerd)
+        run: npm test
+      - name: Partner setup script tests
+        run: node --test scripts/create-partner.test.mjs

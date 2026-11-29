@@ -1,0 +1,26 @@
+// Budget Lock gateway on the Cloudflare Workers FREE plan.
+// Secrets (never in this file): wrangler secret put VAULT_KEY / ADMIN_TOKEN
+{
+  "name": "rakshex-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Run the Worker next to D1 and the Durable Objects it calls several times per
+  // request, instead of next to the caller (free on every plan).
+  "placement": { "mode": "smart" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rakshex-gateway",
+      "database_id": "07420435-8949-487d-b1a4-50ea2c6e224e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "BUDGET", "class_name": "WorkspaceBudget" }]
+  },
+  // SQLite-backed Durable Objects are available on the free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WorkspaceBudget"] }]
+}

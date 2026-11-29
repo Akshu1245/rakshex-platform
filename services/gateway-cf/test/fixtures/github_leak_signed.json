@@ -1,0 +1,7 @@
+{
+  "note": "Throwaway test key pair. Signature made by Node crypto in DER form, as GitHub does. Not a real secret.",
+  "keyIdentifier": "test-key-1",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkQk3YeCzuZ5NUaCarr/3d4jxtGNn\nQf1Gl4RPP77TICzcpkapu69vZP1kmMnqS8A7zqOc6sIdF9cvNHqepWh68A==\n-----END PUBLIC KEY-----\n",
+  "body": "[{\"token\":\"rkx_AAAAAAAAAAAA_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"type\":\"rakshex_gateway_key\",\"url\":\"https://github.com/example/repo/blob/main/.env\",\"source\":\"content\"}]",
+  "signatureB64": "MEUCIQDYOE0WTR6V8awZCHvMCBbqiKj4m9P704FrZe6y1U/1zgIgRM/Ac+WAbRP4i2n6rp1Li+VwCiNFpDJFNqpfgBojFAw="
+}

@@ -1,0 +1,266 @@
+/* Investor/private-beta polish layer.
+ * Deliberately loaded after legacy globals so new public surfaces can be
+ * tightened without a risky whole-app CSS rewrite.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 108px;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+.card,
+.feature-card,
+.testimonial-card,
+.timeline-item,
+.stats-card {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+.hero-section {
+  min-height: calc(100svh - 94px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr);
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+}
+
+.hero-left,
+.hero-right {
+  min-width: 0;
+}
+
+.hero-left .hero-headline {
+  max-width: 780px;
+  font-size: clamp(46px, 6.2vw, 84px);
+  line-height: 0.99;
+  margin-bottom: 24px;
+}
+
+.hero-left .hero-subtext {
+  max-width: 620px;
+  margin-bottom: 32px;
+}
+
+.hero-left .hero-buttons {
+  margin-bottom: 28px;
+}
+
+.hero-right {
+  position: relative;
+  height: auto;
+  min-height: 430px;
+}
+
+.hero-marquee-label-container {
+  margin-bottom: 14px;
+}
+
+.marquee-full-width {
+  width: 100%;
+  position: relative;
+  left: auto;
+  right: auto;
+  margin: 34px 0 0;
+}
+
+.marquee-wrapper {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.07);
+  padding: 16px 0;
+}
+
+.marquee-track {
+  gap: 48px;
+  animation-duration: 48s;
+}
+
+.marquee-item,
+.marquee-item:hover {
+  transform: none;
+}
+
+.marquee-item:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+@media (max-width: 1100px) {
+  .hero-section {
+    padding: 48px 28px 28px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .hero-left .hero-headline {
+    max-width: 850px;
+    font-size: clamp(48px, 8vw, 76px);
+  }
+
+  .hero-left .hero-subtext {
+    max-width: 720px;
+  }
+
+  .hero-right {
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    min-height: auto;
+    padding: 38px 20px 24px;
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero-left .hero-headline {
+    font-size: clamp(38px, 12vw, 52px);
+    line-height: 1.02;
+  }
+
+  .hero-left .hero-subtext {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .hero-right {
+    min-height: 0;
+  }
+
+  .marquee-full-width {
+    margin-top: 26px;
+  }
+
+  .marquee-outer {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+  }
+
+  .marquee-track {
+    gap: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .animate-logo-scroll,
+  .scan-animation,
+  .scan-line,
+  .status-pulse,
+  .pulse-glow,
+  .pulse-active,
+  .pulse-emerald,
+  .pulse-dot {
+    animation: none !important;
+  }
+}
+
+/* Identity: self-hosted fonts (OFL-1.1, see public/fonts/LICENSE.txt). */
+@font-face {
+  font-family: "Fraunces RX";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono RX";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --rx-serif: "Fraunces RX", Georgia, "Times New Roman", serif;
+  --rx-mono: "JetBrains Mono RX", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1,
+h2 {
+  font-family: var(--rx-serif);
+  font-weight: 600;
+}
+code,
+pre,
+.font-mono {
+  font-family: var(--rx-mono);
+}
+.rx-hero-headline {
+  font-size: clamp(2rem, 5.2vw, 3.75rem);
+  line-height: 1.08;
+}
+.rx-row {
+  transition: background-color 0.2s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rx-row:hover {
+    background-color: rgba(20, 184, 166, 0.04);
+  }
+  /* Transform only: text stays visible even if the animation never runs
+     (background tabs, throttled renderers), and it does not delay LCP. */
+  @keyframes rx-rise {
+    from {
+      transform: translateY(6px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .rx-hero-headline,
+  .rx-list {
+    animation: rx-rise 0.5s ease both;
+  }
+}

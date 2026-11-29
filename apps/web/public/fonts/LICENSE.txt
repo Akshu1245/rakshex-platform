@@ -1,0 +1,4 @@
+Fraunces Variable and JetBrains Mono Variable (latin, wght axis), SIL Open Font License 1.1.
+Source: https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5.3.0 and
+        https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0
+License text: https://openfontlicense.org/open-font-license-official-text/

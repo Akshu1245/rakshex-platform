@@ -1,0 +1,58 @@
+/**
+ * gateway-cf entry: routing only. Owner: coordinator.
+ * Behaviour lives in the owning modules (see ARCHITECTURE.md).
+ */
+import type { Env } from "./env";
+import { handleChatCompletions } from "./proxy/openai";
+import { handleMessages } from "./proxy/anthropic";
+import { handleAdmin } from "./admin/router";
+import { handleGithubLeaks } from "./leaks/github";
+import { handleSelfServeBudget } from "./selfserve";
+import { OWNER_PREFIX, handleOwner } from "./owner/router";
+
+export { WorkspaceBudget } from "./budget/WorkspaceBudget";
+
+function json(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const { pathname } = new URL(request.url);
+
+    if (pathname === "/health" && request.method === "GET") return json(200, { ok: true });
+
+    if (pathname === "/v1/chat/completions") {
+      if (request.method !== "POST") return json(405, { error: { message: "method not allowed" } });
+      return handleChatCompletions(request, env, ctx);
+    }
+
+    if (pathname === "/v1/messages") {
+      if (request.method !== "POST")
+        return json(405, { type: "error", error: { message: "method not allowed" } });
+      return handleMessages(request, env, ctx);
+    }
+
+    if (pathname === "/v1/rakshex/budget") {
+      if (request.method !== "GET") return json(405, { error: { message: "method not allowed" } });
+      return handleSelfServeBudget(request, env, ctx);
+    }
+
+    if (pathname === OWNER_PREFIX || pathname.startsWith(`${OWNER_PREFIX}/`)) {
+      return handleOwner(request, env, ctx);
+    }
+
+    // GitHub secret scanning partner program: leaked gateway keys.
+    if (pathname === "/leaks/github") {
+      if (request.method !== "POST") return json(405, { error: { message: "method not allowed" } });
+      return handleGithubLeaks(request, env, ctx);
+    }
+
+    if (pathname.startsWith("/admin/v1/")) return handleAdmin(request, env, ctx);
+
+    return json(404, { error: { message: "not found" } });
+  },
+} satisfies ExportedHandler<Env>;
