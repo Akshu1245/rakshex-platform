@@ -88,13 +88,13 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
             <img
               src="/icon-mark-128.png"
               alt="RaksHex Mark"
-              className="w-9 h-9 rounded-lg border border-[#14B8A6]/30 shadow-[0_0_12px_rgba(20,184,166,0.25)] object-cover transition-all duration-300 group-hover:border-[#14B8A6]/60 group-hover:shadow-[0_0_20px_rgba(20,184,166,0.4)]"
+              className="w-9 h-9 rounded-lg border border-[#F5B638]/30 shadow-[0_0_12px_rgba(245, 182, 56,0.25)] object-cover transition-all duration-300 group-hover:border-[#F5B638]/60 group-hover:shadow-[0_0_20px_rgba(245, 182, 56,0.4)]"
             />
             <div>
               <div className="font-headline-md text-headline-md font-bold tracking-tight text-white leading-none">
-                Raks<span className="text-[#14B8A6]">Hex</span>
+                Raks<span className="text-[#F5B638]">Hex</span>
               </div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-[#14B8A6] font-semibold mt-1">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-[#F5B638] font-semibold mt-1">
                 AI action firewall
               </div>
             </div>

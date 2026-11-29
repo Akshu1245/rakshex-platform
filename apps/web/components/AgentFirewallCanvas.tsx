@@ -97,14 +97,14 @@ export function AgentFirewallCanvas() {
 
       // Gate line: a slow vertical pulse so it reads as "active", not static
       const pulse = 0.35 + 0.15 * Math.sin(t / 900);
-      ctx.strokeStyle = `rgba(20, 184, 166, ${pulse})`;
+      ctx.strokeStyle = `rgba(245, 182, 56, ${pulse})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(gateX, 0);
       ctx.lineTo(gateX, h);
       ctx.stroke();
       ctx.shadowBlur = 12;
-      ctx.shadowColor = "rgba(20, 184, 166, 0.5)";
+      ctx.shadowColor = "rgba(245, 182, 56, 0.5)";
       ctx.beginPath();
       ctx.moveTo(gateX, 0);
       ctx.lineTo(gateX, h);
@@ -159,7 +159,7 @@ export function AgentFirewallCanvas() {
         const color = isDenied
           ? `rgba(248, 113, 113, ${alpha})`
           : p.state === "passed"
-            ? `rgba(20, 184, 166, ${alpha})`
+            ? `rgba(245, 182, 56, ${alpha})`
             : `rgba(148, 163, 184, ${alpha})`;
 
         ctx.beginPath();
@@ -181,7 +181,7 @@ export function AgentFirewallCanvas() {
         ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
         ctx.strokeStyle =
           ring.color === "teal"
-            ? `rgba(20, 184, 166, ${Math.max(0, ring.alpha)})`
+            ? `rgba(245, 182, 56, ${Math.max(0, ring.alpha)})`
             : `rgba(248, 113, 113, ${Math.max(0, ring.alpha)})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
@@ -214,7 +214,7 @@ export function AgentFirewallCanvas() {
       ctx.fillStyle = "rgba(10, 10, 12, 1)";
       ctx.fillRect(0, 0, w, h);
       const gateX = w * gateXFrac;
-      ctx.strokeStyle = "rgba(20, 184, 166, 0.4)";
+      ctx.strokeStyle = "rgba(245, 182, 56, 0.4)";
       ctx.beginPath();
       ctx.moveTo(gateX, 0);
       ctx.lineTo(gateX, h);
@@ -225,7 +225,7 @@ export function AgentFirewallCanvas() {
         const passed = Math.random() > DENY_RATE;
         ctx.beginPath();
         ctx.arc(passed ? gateX + 40 : gateX - 30, y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = passed ? "rgba(20, 184, 166, 0.9)" : "rgba(148, 163, 184, 0.6)";
+        ctx.fillStyle = passed ? "rgba(245, 182, 56, 0.9)" : "rgba(148, 163, 184, 0.6)";
         ctx.fill();
       }
     } else {

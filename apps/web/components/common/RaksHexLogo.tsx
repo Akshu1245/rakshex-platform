@@ -24,7 +24,7 @@ export function RaksHexLogo({ className = "h-8 w-8", size = 32, showText = true 
       <LogoMark size={size} className={`shrink-0 ${className}`} />
       {showText && (
         <span className="flex items-center text-xl font-extrabold tracking-[-0.035em] text-white">
-          Raks<span className="text-[#14B8A6]">Hex</span>
+          Raks<span className="text-[#F5B638]">Hex</span>
         </span>
       )}
     </div>

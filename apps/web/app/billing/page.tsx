@@ -167,7 +167,7 @@ export default function BillingPage() {
               email: "",
             },
             theme: {
-              color: "#14B8A6",
+              color: "#F5B638",
             },
             modal: {
               ondismiss: function () {
@@ -394,7 +394,7 @@ export default function BillingPage() {
                 min="1"
                 value={oneTimeAmount}
                 onChange={(e) => setOneTimeAmount(Math.max(1, parseInt(e.target.value) || 0))}
-                className="w-full pl-8 pr-3 py-2 bg-transparent border border-[#2D3E50] rounded-lg text-white focus:outline-none focus:border-[#14B8A6] focus:ring-1 focus:ring-[#14B8A6] placeholder-gray-600"
+                className="w-full pl-8 pr-3 py-2 bg-transparent border border-[#2D3E50] rounded-lg text-white focus:outline-none focus:border-[#F5B638] focus:ring-1 focus:ring-[#F5B638] placeholder-gray-600"
                 placeholder="Enter amount"
                 disabled={isPayingOneTime}
               />
@@ -402,7 +402,7 @@ export default function BillingPage() {
             <button
               onClick={handleOneTimePayment}
               disabled={isPayingOneTime}
-              className="px-6 py-2 bg-gradient-to-r from-[#14B8A6] to-[#00F0FF] text-[#0A0E1A] font-semibold rounded-lg hover:opacity-90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="px-6 py-2 bg-gradient-to-r from-[#F5B638] to-[#00F0FF] text-[#0A0E1A] font-semibold rounded-lg hover:opacity-90 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isPayingOneTime ? (
                 <>
@@ -424,7 +424,7 @@ export default function BillingPage() {
                 onClick={() => setOneTimeAmount(amt)}
                 className={`px-3 py-1 text-xs border rounded-lg transition-colors ${
                   oneTimeAmount === amt
-                    ? "border-[#14B8A6] bg-[#14B8A6]/10 text-[#14B8A6]"
+                    ? "border-[#F5B638] bg-[#F5B638]/10 text-[#F5B638]"
                     : "border-[#2D3E50] hover:border-gray-500 text-gray-400"
                 }`}
                 disabled={isPayingOneTime}

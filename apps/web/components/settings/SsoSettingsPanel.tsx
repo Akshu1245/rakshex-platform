@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/EmptyState";
 type ProviderKind = "oidc" | "saml";
 
 const inputClass =
-  "w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm";
+  "w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm";
 
 export function SsoSettingsPanel() {
   const { addToast } = useToast();

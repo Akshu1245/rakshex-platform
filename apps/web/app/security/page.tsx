@@ -21,7 +21,7 @@ export default function SecurityPage() {
           </h1>
           <p className="mt-4 text-base leading-7 text-neutral-400">
             Private beta · aligned with the{" "}
-            <Link href="/trust" className="text-[#14B8A6] hover:underline">
+            <Link href="/trust" className="text-[#F5B638] hover:underline">
               Trust Center
             </Link>
             . This page states what controls are implemented today and what is still planned.
@@ -85,11 +85,11 @@ export default function SecurityPage() {
             <h2 className="text-2xl font-semibold text-white">4. Responsible disclosure</h2>
             <p className="mt-3 text-sm leading-6 text-neutral-300">
               Report suspected vulnerabilities or security concerns to{" "}
-              <a href="mailto:rakshex@gmail.com" className="text-[#14B8A6] hover:underline">
+              <a href="mailto:rakshex@gmail.com" className="text-[#F5B638] hover:underline">
                 rakshex@gmail.com
               </a>{" "}
               or{" "}
-              <a href="mailto:security@rakshex.in" className="text-[#14B8A6] hover:underline">
+              <a href="mailto:security@rakshex.in" className="text-[#F5B638] hover:underline">
                 security@rakshex.in
               </a>
               . Please do not include live API keys, credentials, or sensitive customer payloads in

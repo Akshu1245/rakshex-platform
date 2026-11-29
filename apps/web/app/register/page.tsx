@@ -12,11 +12,11 @@ export default function RegisterPage() {
           ← Home
         </Link>
 
-        <div className="mt-6 flex h-10 w-10 items-center justify-center rounded-lg border border-[#14B8A6]/30 bg-[#14B8A6]/10 text-[#14B8A6]">
+        <div className="mt-6 flex h-10 w-10 items-center justify-center rounded-lg border border-[#F5B638]/30 bg-[#F5B638]/10 text-[#F5B638]">
           <Lock className="h-5 w-5" aria-hidden="true" />
         </div>
 
-        <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14B8A6]">
+        <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5B638]">
           Private beta
         </p>
         <h1 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">

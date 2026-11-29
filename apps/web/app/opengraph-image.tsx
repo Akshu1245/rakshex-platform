@@ -33,8 +33,8 @@ export default function OpenGraphImage() {
           right: -120,
           top: -165,
           borderRadius: 230,
-          background: "rgba(20,184,166,0.10)",
-          border: "1px solid rgba(20,184,166,0.18)",
+          background: "rgba(245, 182, 56,0.10)",
+          border: "1px solid rgba(245, 182, 56,0.18)",
         }}
       />
 
@@ -43,16 +43,16 @@ export default function OpenGraphImage() {
         <img src={LOGO_DATA_URL} width={58} height={58} style={{ borderRadius: 13 }} />
         <div style={{ display: "flex", alignItems: "baseline", fontSize: 34, fontWeight: 800, letterSpacing: -1.5 }}>
           <span>Raks</span>
-          <span style={{ color: "#14B8A6" }}>Hex</span>
+          <span style={{ color: "#F5B638" }}>Hex</span>
         </div>
         <div
           style={{
             display: "flex",
             marginLeft: 12,
-            border: "1px solid rgba(20,184,166,0.32)",
+            border: "1px solid rgba(245, 182, 56,0.32)",
             borderRadius: 999,
             padding: "8px 14px",
-            color: "#8FE3D8",
+            color: "#FFD27A",
             fontSize: 16,
           }}
         >
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Spend limits and</span>
-          <span style={{ color: "#14B8A6" }}>change safety</span>
+          <span style={{ color: "#F5B638" }}>change safety</span>
           <span>for the APIs you depend on.</span>
         </div>
         <div style={{ display: "flex", color: "#A7ADB7", fontSize: 24, lineHeight: 1.4, maxWidth: 960 }}>
@@ -87,7 +87,7 @@ export default function OpenGraphImage() {
           <span>Self-Repair</span>
           <span>Leaked-key alerts</span>
         </div>
-        <div style={{ display: "flex", color: "#14B8A6", fontSize: 20, fontWeight: 700 }}>rakshex.in</div>
+        <div style={{ display: "flex", color: "#F5B638", fontSize: 20, fontWeight: 700 }}>rakshex.in</div>
       </div>
     </div>,
     size,

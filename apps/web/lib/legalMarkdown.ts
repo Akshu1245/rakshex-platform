@@ -15,7 +15,7 @@ function inlineFormat(text: string): string {
     .replace(/`([^`]+)`/g, '<code class="text-slate-400">$1</code>')
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^)]+|\/[^)]+|mailto:[^)]+)\)/g,
-      '<a class="text-[#14B8A6] hover:underline" href="$2">$1</a>',
+      '<a class="text-[#F5B638] hover:underline" href="$2">$1</a>',
     );
 }
 

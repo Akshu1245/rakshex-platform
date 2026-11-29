@@ -79,7 +79,7 @@ export default function AuditLogPage() {
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="border border-gray-600 rounded-lg px-3 py-2 bg-black/50 text-white focus:ring-2 focus:ring-teal-500 outline-none"
+            className="border border-gray-600 rounded-lg px-3 py-2 bg-black/50 text-white focus:ring-2 focus:ring-amber-400 outline-none"
           >
             <option value="">All Actions</option>
             <option value="user_login">User Login</option>

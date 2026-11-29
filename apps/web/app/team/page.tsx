@@ -115,7 +115,7 @@ export default function TeamPage() {
     <main className="mx-auto max-w-6xl space-y-8 p-8 text-white">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-teal-400">Team</h1>
+          <h1 className="text-3xl font-semibold text-amber-300">Team</h1>
           <p className="mt-1 text-neutral-400">
             Workspace-scoped access, invitations, roles, and paid seats.
           </p>
@@ -135,7 +135,7 @@ export default function TeamPage() {
               ))}
             </select>
           )}
-          <Link href="/workspace" className="text-sm text-teal-400 hover:underline">
+          <Link href="/workspace" className="text-sm text-amber-300 hover:underline">
             Workspace & billing
           </Link>
         </div>
@@ -266,7 +266,7 @@ export default function TeamPage() {
                     <button
                       type="button"
                       onClick={() => resend.mutate({ workspaceId, invitationId: invitation.id })}
-                      className="text-teal-400 hover:underline"
+                      className="text-amber-300 hover:underline"
                     >
                       Resend
                     </button>

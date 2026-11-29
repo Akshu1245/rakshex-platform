@@ -107,7 +107,7 @@ Content-Type: application/json
       <p>Every cap that applies to an incoming request is checked together before the upstream call runs. If any single cap would be exceeded, the request is refused with HTTP <code>403</code> (<code>rakshex_budget_blocked</code>). Monthly caps reset automatically.</p>
 
       <h2 id="reservation">Worst-case reservation &amp; settlement</h2>
-      <p>Before forwarding a request, RaksHex calculates the worst-case cost from input tokens and <code>max_tokens</code> using per-model pricing across a catalog of ~3,400 models, and reserves that amount in one Cloudflare Durable Object per workspace, which handles one spend check at a time.</p>
+      <p>Before forwarding a request, RaksHex calculates the worst-case cost from input tokens and <code>max_tokens</code> using per-model pricing across a price catalog of ~3,400 model entries, and reserves that amount in one Cloudflare Durable Object per workspace, which handles one spend check at a time.</p>
       <p>Once the provider responds, RaksHex settles the reservation to the real token cost and releases any unused reserve. Because the Durable Object handles one reservation or settlement at a time, two calls cannot both pass a cap.</p>
 
       <h2 id="alerts">Alerts &amp; webhook payload</h2>
@@ -201,7 +201,7 @@ Content-Type: application/json
     breadcrumb: "Documentation / CLI reference",
     lead: "Local CLI checks: bundle secret scanning, API retirement checks, and the Self-Repair prototype. The CLI is not yet published on npm; access is by request.",
     contentHtml: `
-      <p><em>Note:</em> The CLI and SDK are not yet published to npm. <a href="/waitlist">Request access</a> to receive private-beta access instructions.</p>
+      <p><em>Note:</em> The current CLI and SDK are not yet published. <a href="/waitlist">Request access</a> to receive private-beta access instructions.</p>
 
       <h2 id="budgets">Caps and spend</h2>
       <p>During the private beta, RaksHex manages caps and reports spend for the hosted gateway. The CLI's <code>budgets</code> and <code>costs</code> commands do not work with the hosted gateway yet.</p>
@@ -229,7 +229,7 @@ Content-Type: application/json
       <p>No. Only calls routed through the RaksHex gateway are capped. Direct provider calls bypass RaksHex.</p>
 
       <h2>How does RaksHex prevent concurrent calls from overspending?</h2>
-      <p>Before sending a call, RaksHex prices the worst-case cost from a catalog of ~3,400 models and reserves it in one Cloudflare Durable Object per workspace, which handles one spend check at a time, so concurrent calls are checked one after another. After completion, it settles to the real cost.</p>
+      <p>Before sending a call, RaksHex prices the worst-case cost from a price catalog of ~3,400 model entries and reserves it in one Cloudflare Durable Object per workspace, which handles one spend check at a time, so concurrent calls are checked one after another. After completion, it settles to the real cost.</p>
 
       <h2>What happens when a cap is exceeded?</h2>
       <p>The gateway refuses the call before forwarding it to the provider and returns HTTP <code>403</code> with error code <code>rakshex_budget_blocked</code>.</p>
@@ -238,7 +238,7 @@ Content-Type: application/json
       <p>No. Self-Repair is a prototype. Today it handles one migration rule (Stripe <code>2026-09-30.endive</code>), checks that TypeScript compiles with <code>tsc --noEmit</code>, and opens a draft PR for a human to review. It never merges.</p>
 
       <h2>Can I install the CLI or SDK from npm?</h2>
-      <p>Not yet. The CLI and SDK are not yet published to npm; access is by request via the <a href="/waitlist">waitlist</a>.</p>
+      <p>Not yet. The current CLI and SDK are not yet published; access is by request via the <a href="/waitlist">waitlist</a>.</p>
     `,
   },
 };

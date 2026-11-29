@@ -10,7 +10,7 @@ export default function Terms() {
   return (
     <main className="min-h-screen bg-transparent px-6 pb-20 pt-32 text-slate-300">
       <article className="mx-auto max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#14B8A6]">Legal</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-[#F5B638]">Legal</p>
         <h1 className="mt-3 text-4xl font-bold text-white">Terms of Service</h1>
         <p className="mt-3 text-sm text-slate-500">Effective 12 July 2026</p>
 
@@ -82,7 +82,7 @@ export default function Terms() {
         <div className="mt-12 border border-slate-800 p-6 text-sm text-slate-400">
           The current contract and policy pack, including the Data Processing Addendum and
           Acceptable Use Policy, is available in the{" "}
-          <Link className="font-semibold text-[#14B8A6] hover:underline" href="/legal">
+          <Link className="font-semibold text-[#F5B638] hover:underline" href="/legal">
             RaksHex Legal Center
           </Link>
           .

@@ -23,7 +23,7 @@ function AuthGuard({ children }: { children: ReactNode }) {
     return (
       <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#14B8A6]" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#F5B638]" />
           <p className="text-neutral-400 text-sm">Authenticating...</p>
         </div>
       </div>
@@ -34,7 +34,7 @@ function AuthGuard({ children }: { children: ReactNode }) {
     return (
       <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#14B8A6]" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#F5B638]" />
           <p className="text-neutral-400 text-sm">Redirecting to login...</p>
         </div>
       </div>

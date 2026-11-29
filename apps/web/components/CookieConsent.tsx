@@ -46,7 +46,7 @@ export function CookieConsent() {
     >
       <p className="leading-snug">
         Necessary cookies only.{" "}
-        <Link href="/cookies" className="text-[#14B8A6] underline">
+        <Link href="/cookies" className="text-[#F5B638] underline">
           Details
         </Link>
       </p>

@@ -247,7 +247,7 @@ pre,
 }
 @media (prefers-reduced-motion: no-preference) {
   .rx-row:hover {
-    background-color: rgba(20, 184, 166, 0.04);
+    background-color: rgba(245, 182, 56, 0.04);
   }
   /* Transform only: text stays visible even if the animation never runs
      (background tabs, throttled renderers), and it does not delay LCP. */

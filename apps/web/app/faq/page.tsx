@@ -10,7 +10,7 @@ export const metadata = {
 const FAQ = [
   [
     "What is RaksHex?",
-    "Spend limits and change safety for the APIs your code depends on: Budget Lock (private beta) enforces hard pre-call spend caps through the RaksHex gateway, Self-Repair (prototype) drafts TypeScript PRs when an API changes, and leaked-key / retirement checks (in development) scan built bundles and code.",
+    "Spend limits and change safety for the APIs your code depends on: Budget Lock (private beta) enforces hard pre-call spend caps through the RaksHex gateway, Self-Repair (prototype) drafts TypeScript PRs when an API changes, and leaked-key alerts (partly live) revoke exposed RaksHex keys, and CLI checks scan built bundles and code.",
   ],
   [
     "Does Budget Lock cap calls made directly to OpenAI or Anthropic?",
@@ -18,7 +18,7 @@ const FAQ = [
   ],
   [
     "How does Budget Lock prevent overspending?",
-    "Every cap that applies (workspace, agent, and gateway key) is checked together before the call is sent. Worst-case cost is reserved upfront from a catalog of ~3,400 models in one Cloudflare Durable Object per workspace, which handles one spend check at a time, settled to real cost afterwards, and any call that would exceed a cap is refused with HTTP 403 rakshex_budget_blocked.",
+    "Every cap that applies (workspace, agent, and gateway key) is checked together before the call is sent. Worst-case cost is reserved upfront from a price catalog of ~3,400 model entries in one Cloudflare Durable Object per workspace, which handles one spend check at a time, settled to real cost afterwards, and any call that would exceed a cap is refused with HTTP 403 rakshex_budget_blocked.",
   ],
   [
     "How do monthly resets, alerts, and key revocation work?",
@@ -34,7 +34,7 @@ const FAQ = [
   ],
   [
     "Are the CLI and SDK on npm? Can I buy a plan today?",
-    "Not yet. RaksHex is in private beta with an early-stage team in Bengaluru, India. The CLI and SDK are not yet published to npm, and there is no self-serve checkout. Access is by request.",
+    "Not yet. RaksHex is in private beta built by its founder in Bengaluru, India. The current CLI and SDK are not yet published, and there is no self-serve checkout. Access is by request.",
   ],
   [
     "Do you hold SOC 2, ISO, or an SLA?",

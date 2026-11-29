@@ -44,7 +44,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           autoComplete={autoComplete}
           required={required}
           minLength={minLength}
-          className={`w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-lg text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-[#14B8A6] focus:border-[#14B8A6]/50 pr-10 text-sm ${className}`}
+          className={`w-full px-4 py-3 bg-white/[0.04] border border-white/10 rounded-lg text-white placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-[#F5B638] focus:border-[#F5B638]/50 pr-10 text-sm ${className}`}
         />
         <button
           type="button"

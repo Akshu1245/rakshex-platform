@@ -255,7 +255,7 @@ export default function DemoPage() {
     <div className="min-h-screen overflow-x-clip bg-transparent pt-[94px] text-white">
       <main className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-10 sm:px-6 xl:px-8">
         <header className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#14B8A6]/30 bg-[#14B8A6]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5EEAD4]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#F5B638]/30 bg-[#F5B638]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FFD27A]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Simulation: runs in your browser, no real calls
           </div>
@@ -265,7 +265,7 @@ export default function DemoPage() {
           <p className="mt-4 text-base leading-7 text-neutral-400">
             Set a workspace monthly cap and per-agent caps, pick a model from the catalog, and fire
             simulated requests. When a worst-case reservation would exceed any cap, the gateway
-            returns HTTP 403 <code className="text-[#5EEAD4]">rakshex_budget_blocked</code> before
+            returns HTTP 403 <code className="text-[#FFD27A]">rakshex_budget_blocked</code> before
             the provider is called.
           </p>
         </header>
@@ -328,14 +328,14 @@ export default function DemoPage() {
                       step={0.05}
                       value={workspaceCap}
                       onChange={(e) => setWorkspaceCap(Math.max(0.05, Number(e.target.value) || 0.05))}
-                      className="w-36 rounded-md border border-white/15 bg-black/40 px-3 py-2 font-mono text-sm text-white focus:border-[#14B8A6] focus:outline-none"
+                      className="w-36 rounded-md border border-white/15 bg-black/40 px-3 py-2 font-mono text-sm text-white focus:border-[#F5B638] focus:outline-none"
                     />
                     {[0.25, 0.5, 2.0].map((v) => (
                       <button
                         key={v}
                         type="button"
                         onClick={() => setWorkspaceCap(v)}
-                        className="rounded border border-white/10 px-2.5 py-1.5 font-mono text-xs text-neutral-300 hover:border-[#14B8A6]/50"
+                        className="rounded border border-white/10 px-2.5 py-1.5 font-mono text-xs text-neutral-300 hover:border-[#F5B638]/50"
                       >
                         ${v.toFixed(2)}
                       </button>
@@ -355,7 +355,7 @@ export default function DemoPage() {
                           key={agent}
                           className={`rounded-xl border p-3 ${
                             active
-                              ? "border-[#14B8A6]/50 bg-[#14B8A6]/[0.08]"
+                              ? "border-[#F5B638]/50 bg-[#F5B638]/[0.08]"
                               : "border-white/[0.08] bg-black/25"
                           }`}
                         >
@@ -392,13 +392,13 @@ export default function DemoPage() {
 
                 <div>
                   <label htmlFor="sim-model" className="block text-sm font-medium text-neutral-200">
-                    Model (sample from ~3,400-model catalog)
+                    Model (sample from a ~3,400-entry price catalog)
                   </label>
                   <select
                     id="sim-model"
                     value={selectedModelId}
                     onChange={(e) => setSelectedModelId(e.target.value)}
-                    className="mt-2 w-full rounded-md border border-white/15 bg-[#070A0F] px-3 py-2.5 font-mono text-xs text-white focus:border-[#14B8A6] focus:outline-none"
+                    className="mt-2 w-full rounded-md border border-white/15 bg-[#070A0F] px-3 py-2.5 font-mono text-xs text-white focus:border-[#F5B638] focus:outline-none"
                   >
                     {MODELS.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -416,7 +416,7 @@ export default function DemoPage() {
                     id="sim-size"
                     value={selectedPresetId}
                     onChange={(e) => setSelectedPresetId(e.target.value)}
-                    className="mt-2 w-full rounded-md border border-white/15 bg-[#070A0F] px-3 py-2.5 font-mono text-xs text-white focus:border-[#14B8A6] focus:outline-none"
+                    className="mt-2 w-full rounded-md border border-white/15 bg-[#070A0F] px-3 py-2.5 font-mono text-xs text-white focus:border-[#F5B638] focus:outline-none"
                   >
                     {PRESETS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -427,7 +427,7 @@ export default function DemoPage() {
                   <p className="mt-2 font-mono text-xs text-neutral-400">
                     Worst-case reserve: <span className="text-white">{usd(worstCaseCost)}</span> ·
                     Estimated actual settlement:{" "}
-                    <span className="text-[#5EEAD4]">{usd(actualCost)}</span>
+                    <span className="text-[#FFD27A]">{usd(actualCost)}</span>
                   </p>
                 </div>
 
@@ -470,7 +470,7 @@ export default function DemoPage() {
                     <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
                         className={`h-full transition-all ${
-                          wsPct >= 100 ? "bg-red-500" : wsPct >= 80 ? "bg-amber-400" : "bg-[#14B8A6]"
+                          wsPct >= 100 ? "bg-red-500" : wsPct >= 80 ? "bg-amber-400" : "bg-[#F5B638]"
                         }`}
                         style={{ width: `${wsPct}%` }}
                       />
@@ -480,7 +480,7 @@ export default function DemoPage() {
                   <div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-medium text-neutral-200">
-                        Agent cap (<code className="text-[#5EEAD4]">{selectedAgent}</code>)
+                        Agent cap (<code className="text-[#FFD27A]">{selectedAgent}</code>)
                       </span>
                       <span className="font-mono text-white">
                         {usd(agSpent)} / {usd(agCap)} ({agPct.toFixed(0)}%)
@@ -489,7 +489,7 @@ export default function DemoPage() {
                     <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
                         className={`h-full transition-all ${
-                          agPct >= 100 ? "bg-red-500" : agPct >= 80 ? "bg-amber-400" : "bg-[#14B8A6]"
+                          agPct >= 100 ? "bg-red-500" : agPct >= 80 ? "bg-amber-400" : "bg-[#F5B638]"
                         }`}
                         style={{ width: `${agPct}%` }}
                       />
@@ -507,7 +507,7 @@ export default function DemoPage() {
                     </p>
                   ) : lastCall.status === 200 ? (
                     <div>
-                      <div className="flex items-center gap-2 text-[#5EEAD4]">
+                      <div className="flex items-center gap-2 text-[#FFD27A]">
                         <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                         <span className="font-mono text-xs font-semibold">
                           200 OK · Call #{lastCall.id} settled
@@ -547,7 +547,7 @@ export default function DemoPage() {
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="rx-card p-5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-neutral-200">
-                    <Bell className="h-4 w-4 text-[#14B8A6]" aria-hidden="true" />
+                    <Bell className="h-4 w-4 text-[#F5B638]" aria-hidden="true" />
                     <code>budget.threshold</code> alerts
                   </div>
                   <div className="mt-3 space-y-2">
@@ -582,7 +582,7 @@ export default function DemoPage() {
                           <span className="truncate text-neutral-300">
                             #{c.id} {c.agentId} · {c.modelId}
                           </span>
-                          <span className={c.status === 200 ? "text-[#5EEAD4]" : "text-red-400"}>
+                          <span className={c.status === 200 ? "text-[#FFD27A]" : "text-red-400"}>
                             {c.status === 200 ? usd(c.settledUsd) : "403 blocked"}
                           </span>
                         </div>
@@ -640,7 +640,7 @@ export default function DemoPage() {
           </section>
         )}
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#14B8A6]/20 bg-[#0B1414] p-6 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#F5B638]/20 bg-[#16140E] p-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-xl font-semibold text-white">Want to test Budget Lock on a real key?</h2>
             <p className="mt-1 text-sm text-neutral-400">
