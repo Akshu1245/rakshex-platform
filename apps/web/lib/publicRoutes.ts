@@ -16,6 +16,7 @@ export const PUBLIC_PATH_PREFIXES = [
   "/dpa",
   "/pricing",
   "/waitlist",
+  "/console",
   "/demo",
   "/docs",
   "/features",
@@ -32,7 +33,9 @@ export const PUBLIC_PATH_PREFIXES = [
 export function isPublicPath(pathname: string): boolean {
   if (pathname === "/") return true;
   return PUBLIC_PATH_PREFIXES.some(
-    (prefix) => prefix !== "/" && (pathname === prefix || pathname.startsWith(`${prefix}/`)),
+    (prefix) =>
+      prefix !== "/" &&
+      (pathname === prefix || pathname.startsWith(`${prefix}/`)),
   );
 }
 
@@ -69,5 +72,9 @@ export function isProtectedAppPath(pathname: string): boolean {
  * on load. Only authenticated app routes and /invite/* need a live session check.
  */
 export function needsBackendSession(pathname: string): boolean {
-  return isProtectedAppPath(pathname) || pathname === "/invite" || pathname.startsWith("/invite/");
+  return (
+    isProtectedAppPath(pathname) ||
+    pathname === "/invite" ||
+    pathname.startsWith("/invite/")
+  );
 }

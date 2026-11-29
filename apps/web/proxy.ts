@@ -2,11 +2,40 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { isProtectedAppPath } from "@/lib/publicRoutes";
 
+const RETIRED_TO_WAITLIST = [
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-email",
+  "/mfa",
+  "/invite",
+  "/onboarding",
+];
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/_next") || pathname.startsWith("/api") || pathname.includes(".")) {
+  if (
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api") ||
+    pathname.includes(".")
+  ) {
     return NextResponse.next();
+  }
+
+  // The old account app (email login, dashboard, billing) used an API that is
+  // not deployed, so its pages could never work. During the private beta the
+  // product surface is the Budget Lock console (owner token, live gateway) and
+  // the waitlist. Send visitors there instead of to broken pages.
+  if (
+    RETIRED_TO_WAITLIST.some(
+      (p) => pathname === p || pathname.startsWith(`${p}/`),
+    )
+  ) {
+    return NextResponse.redirect(new URL("/waitlist", request.url));
+  }
+  if (pathname === "/login" || isProtectedAppPath(pathname)) {
+    return NextResponse.redirect(new URL("/console", request.url));
   }
 
   if (!isProtectedAppPath(pathname)) {
