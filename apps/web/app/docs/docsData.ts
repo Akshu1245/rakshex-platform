@@ -12,30 +12,47 @@ export const docsData: Record<string, DocPage> = {
     lead: "Route OpenAI-compatible or Anthropic calls through the RaksHex gateway, set a hard monthly cap, and verify that over-cap calls fail with HTTP 403.",
     contentHtml: `
       <h2 id="access">1. Request access</h2>
-      <p>RaksHex is in private beta. The CLI and SDK are not yet published to npm. Access is by request. After your workspace is approved, you receive a RaksHex gateway key (<code>rkx_...</code>) and the gateway URL.</p>
+      <p>RaksHex is in private beta. Access is by request. You do not need a RaksHex SDK: you keep your OpenAI or Anthropic SDK and change two lines. After your workspace is approved, you receive a RaksHex gateway key (<code>rkx_...</code>) and the gateway URL.</p>
       <p><a href="/waitlist">Request access →</a></p>
 
       <h2 id="base-url">2. Change the base URL &amp; headers</h2>
       <p>Point your client at the RaksHex gateway for OpenAI-compatible (<code>/v1/chat/completions</code>) or Anthropic (<code>/v1/messages</code>) calls, authenticate with your RaksHex key, and pass <code>x-rakshex-agent-id</code> to enforce per-agent caps.</p>
+      <p><strong>OpenAI SDK</strong> (chat completions, Responses API, embeddings). The base URL ends in <code>/v1</code>:</p>
       <pre><code>import OpenAI from "openai";
 
 const client = new OpenAI({
-  apiKey: process.env.RAKSHEX_GATEWAY_KEY,
-  baseURL: process.env.RAKSHEX_GATEWAY_URL, // issued with your private-beta access
-  defaultHeaders: {
-    "x-rakshex-agent-id": "support-triage",
-  },
-});</code></pre>
-      <p>For Anthropic Messages (<code>/v1/messages</code>):</p>
+  apiKey: process.env.RAKSHEX_GATEWAY_KEY, // rkx_... (not your OpenAI key)
+  baseURL: "https://rakshex-gateway.rakshex.workers.dev/v1",
+});
+
+const r = await client.responses.create({ model: "gpt-4o-mini", input: "Hello" });</code></pre>
+      <p>Python:</p>
+      <pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["RAKSHEX_GATEWAY_KEY"],
+    base_url="https://rakshex-gateway.rakshex.workers.dev/v1",
+)</code></pre>
+      <p><strong>OpenAI Agents SDK</strong> (Python). It needs an async client. Its tracing uploads to OpenAI with your OpenAI key, so turn it off or keep an OpenAI key for it:</p>
+      <pre><code>import os
+from openai import AsyncOpenAI
+from agents import set_default_openai_client, set_tracing_disabled
+
+set_default_openai_client(AsyncOpenAI(
+    api_key=os.environ["RAKSHEX_GATEWAY_KEY"],
+    base_url="https://rakshex-gateway.rakshex.workers.dev/v1",
+))
+set_tracing_disabled(True)</code></pre>
+      <p><strong>Anthropic SDK</strong>. The base URL has no <code>/v1</code> (the SDK adds it):</p>
       <pre><code>import Anthropic from "@anthropic-ai/sdk";
 
 const anthropic = new Anthropic({
   apiKey: process.env.RAKSHEX_GATEWAY_KEY,
-  baseURL: process.env.RAKSHEX_GATEWAY_URL, // issued with your private-beta access
-  defaultHeaders: {
-    "x-rakshex-agent-id": "support-triage",
-  },
+  baseURL: "https://rakshex-gateway.rakshex.workers.dev",
 });</code></pre>
+      <p><strong>Groq or another OpenAI-compatible host</strong>: same as OpenAI, plus the header <code>x-rakshex-provider: openai_compatible</code> (we store that host's URL and key for your workspace).</p>
+      <p><strong>Per-agent caps</strong>: use a gateway key bound to that agent (create it in the <a href="/console">console</a> with "Bind to agent"). An unbound key can also send <code>x-rakshex-agent-id</code>, but then the agent cap only applies when the header is sent.</p>
 
       <h2 id="set-cap">3. Set a hard cap</h2>
       <p>When your workspace is approved you also get an <strong>owner token</strong> (<code>rkxo_...</code>). Keep it for the account owner only; never put it in an app. The simplest way: sign in at <a href="/console">rakshex.in/console</a> with it and set the cap there. Or use the API:</p>

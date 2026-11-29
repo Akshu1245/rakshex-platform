@@ -48,13 +48,22 @@ type Workspace = {
   keys: Key[];
   providers: Provider[];
 };
-type Usage = {
-  totals?: {
-    requests: number;
-    actualUsd: number;
-    decisions: { allowed: number; blocked: number; errored: number };
-  };
+type UsageMetrics = {
+  requests: number;
+  actualUsd: number;
+  decisions: { allowed: number; blocked: number; errored: number };
 };
+type Usage = {
+  totals?: UsageMetrics;
+  byModel?: (UsageMetrics & { model: string })[];
+  byAgent?: (UsageMetrics & { agentId: string | null })[];
+};
+
+function randomSecret(): string {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
 type Leak = {
   id: number;
   keyId: string;
@@ -231,6 +240,51 @@ export default function ConsolePage() {
   >("openai");
   const [providerKey, setProviderKey] = useState("");
   const [providerUrl, setProviderUrl] = useState("");
+  const [hookUrl, setHookUrl] = useState("");
+  const [hookSecretShown, setHookSecretShown] = useState<string | null>(null);
+
+  const saveHook = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^https:\/\//i.test(hookUrl.trim())) {
+      setError("The webhook URL must start with https://");
+      return;
+    }
+    // A fresh secret each time: the old one is never shown again.
+    const secret = randomSecret();
+    void run(async () => {
+      await api(token!, "PUT", "/webhook", { url: hookUrl.trim(), secret });
+      setHookSecretShown(secret);
+      setHookUrl("");
+    }, "Webhook saved. Copy the signing secret below.");
+  };
+
+  const testHook = async () => {
+    if (!token) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const r = await api<{ delivered: boolean }>(
+        token,
+        "POST",
+        "/webhook/test",
+      );
+      if (r.delivered)
+        setNotice("Test event delivered: your endpoint answered 2xx.");
+      else
+        setError(
+          "The test event was sent but your endpoint did not answer 2xx. Check the URL is public https and returns 200.",
+        );
+    } catch (e) {
+      setError(
+        e instanceof ApiError
+          ? `The gateway refused that: ${e.code}`
+          : "Request failed.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const setCap = (e: React.FormEvent) => {
     e.preventDefault();
@@ -539,6 +593,153 @@ export default function ConsolePage() {
                   </dl>
                 ) : (
                   <p className="mt-3 text-sm text-neutral-400">No calls yet.</p>
+                )}
+                {[
+                  {
+                    title: "By model",
+                    rows: (usage?.byModel ?? []).map((r) => ({
+                      name: r.model,
+                      ...r,
+                    })),
+                  },
+                  {
+                    title: "By agent",
+                    rows: (usage?.byAgent ?? []).map((r) => ({
+                      name: r.agentId ?? "(no agent)",
+                      ...r,
+                    })),
+                  },
+                ].map(
+                  (t) =>
+                    t.rows.length > 0 && (
+                      <div key={t.title} className="mt-6">
+                        <h3 className="text-sm font-semibold text-neutral-300">
+                          {t.title}
+                        </h3>
+                        <table className="mt-2 w-full text-left text-sm">
+                          <thead className="text-xs text-neutral-500">
+                            <tr>
+                              <th className="py-1 font-medium">Name</th>
+                              <th className="py-1 font-medium">Calls</th>
+                              <th className="py-1 font-medium">Blocked</th>
+                              <th className="py-1 text-right font-medium">
+                                Spent
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/[0.06] text-neutral-300">
+                            {[...t.rows]
+                              .sort((a, b) => b.actualUsd - a.actualUsd)
+                              .slice(0, 20)
+                              .map((r) => (
+                                <tr key={r.name}>
+                                  <td className="py-2">
+                                    <code className="text-white">{r.name}</code>
+                                  </td>
+                                  <td className="py-2">{r.requests}</td>
+                                  <td className="py-2">
+                                    {r.decisions.blocked}
+                                  </td>
+                                  <td className="py-2 text-right">
+                                    {usd(r.actualUsd)}
+                                  </td>
+                                </tr>
+                              ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ),
+                )}
+              </section>
+
+              {/* Alerts */}
+              <section className={card}>
+                <h2 className="text-lg font-semibold text-white">
+                  Spend alerts
+                </h2>
+                <p className="mt-1 text-sm text-neutral-400">
+                  RaksHex posts a signed <code>budget.threshold</code> event to
+                  your https URL when a cap reaches 50%, 80% and 100%, and a{" "}
+                  <code>key.leaked</code> event if a key is found in public
+                  code. Verify <code>x-rakshex-signature</code> (HMAC-SHA256 of
+                  the body with your secret).
+                </p>
+                <p className="mt-3 text-sm text-neutral-300">
+                  Current URL:{" "}
+                  {ws?.workspace.webhook_url ? (
+                    <code className="text-white">
+                      {ws.workspace.webhook_url}
+                    </code>
+                  ) : (
+                    <span className="text-neutral-500">none</span>
+                  )}
+                </p>
+                {hookSecretShown && (
+                  <div className="mt-3 rounded-lg border border-[#14B8A6]/30 bg-black/30 p-4">
+                    <p className="text-xs font-semibold text-[#8FE3D8]">
+                      Your signing secret, shown once. Store it in your
+                      receiver.
+                    </p>
+                    <code className="mt-2 block break-all text-sm text-white">
+                      {hookSecretShown}
+                    </code>
+                    <button
+                      type="button"
+                      className="mt-3 text-xs text-neutral-400 underline"
+                      onClick={() => setHookSecretShown(null)}
+                    >
+                      I stored it, hide it
+                    </button>
+                  </div>
+                )}
+                <form
+                  onSubmit={saveHook}
+                  className="mt-4 grid gap-3 sm:grid-cols-4 sm:items-end"
+                >
+                  <div className="sm:col-span-3">
+                    <label htmlFor="hook-url" className={label}>
+                      Webhook URL (https)
+                    </label>
+                    <input
+                      id="hook-url"
+                      className={input}
+                      value={hookUrl}
+                      onChange={(e) => setHookUrl(e.target.value)}
+                      placeholder="https://example.com/hooks/rakshex"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="rx-btn rx-btn-primary"
+                    disabled={busy}
+                  >
+                    Save URL
+                  </button>
+                </form>
+                {ws?.workspace.webhook_url && (
+                  <div className="mt-3 flex gap-4 text-sm">
+                    <button
+                      type="button"
+                      className="text-[#14B8A6] hover:text-[#5EEAD4]"
+                      disabled={busy}
+                      onClick={() => void testHook()}
+                    >
+                      Send test event
+                    </button>
+                    <button
+                      type="button"
+                      className="text-amber-300 hover:text-amber-200"
+                      disabled={busy}
+                      onClick={() =>
+                        run(
+                          () => api(token, "DELETE", "/webhook"),
+                          "Webhook removed.",
+                        )
+                      }
+                    >
+                      Remove
+                    </button>
+                  </div>
                 )}
               </section>
 

@@ -26,6 +26,7 @@ import {
   type AdminDeps,
 } from "../admin/handlers";
 import { AdminHttpError, errorResponse, jsonResponse } from "../admin/http";
+import { sendWorkspaceEvent } from "../webhook";
 import { parseProviderParam, validatePathParam } from "../admin/validation";
 
 export const OWNER_PREFIX = "/v1/rakshex/workspace";
@@ -128,6 +129,22 @@ const ROUTES: { pattern: RegExp; methods: Record<string, Handler> }[] = [
     methods: {
       PUT: (ws, _m, req, _u, env) => handlePutWebhook(ws, req, env),
       DELETE: (ws, _m, _r, _u, env) => handleDeleteWebhook(ws, env),
+    },
+  },
+  {
+    // Send one signed test event so the owner can check delivery and signature.
+    pattern: /^\/webhook\/test$/,
+    methods: {
+      POST: async (ws, _m, _r, _u, env) => {
+        const row = await env.DB.prepare("SELECT webhook_url FROM workspaces WHERE id = ?")
+          .bind(ws)
+          .first<{ webhook_url: string | null }>();
+        if (!row?.webhook_url) throw new AdminHttpError(400, "webhook_not_configured");
+        const delivered = await sendWorkspaceEvent(env, ws, "webhook.test", {
+          message: "Test event from RaksHex. Verify x-rakshex-signature with your secret.",
+        });
+        return jsonResponse(200, { delivered: delivered === 1 });
+      },
     },
   },
   {

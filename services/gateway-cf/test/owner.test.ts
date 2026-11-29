@@ -140,3 +140,22 @@ describe("owner self-serve", () => {
     expect(bCaps.json.caps).toEqual([]);
   });
 });
+
+describe("owner webhook test event", () => {
+  it("400 when no webhook is set; otherwise reports delivery (unreachable host: false)", async () => {
+    const p = await partner("owner-hook");
+    const none = await call("POST", `${W}/webhook/test`, p.owner);
+    expect(none.status).toBe(400);
+    expect(none.json.error).toBe("webhook_not_configured");
+    const set = await call("PUT", `${W}/webhook`, p.owner, {
+      url: "https://hooks.example.invalid/x",
+      secret: "hook-secret-0123456789",
+    });
+    expect(set.status).toBe(200);
+    const sent = await call("POST", `${W}/webhook/test`, p.owner);
+    expect(sent.status).toBe(200);
+    expect(typeof sent.json.delivered).toBe("boolean");
+    // A gateway key cannot trigger it.
+    expect((await call("POST", `${W}/webhook/test`, `Bearer ${p.key.rawKey}`)).status).toBe(401);
+  });
+});
