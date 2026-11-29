@@ -89,7 +89,7 @@ export function PublicHeader() {
             </Link>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-white lg:hidden"
+              className="rx-public-menu-toggle inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-white lg:hidden"
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={
                 mobileMenuOpen
