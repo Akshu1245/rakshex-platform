@@ -3,7 +3,7 @@ import HomePageClient from "./HomePageClient";
 export const metadata = {
   title: { absolute: "RaksHex: Spend Limits and Change Safety for Your APIs" },
   description:
-    "Budget Lock enforces hard spend caps before OpenAI-compatible and Anthropic calls run through the RaksHex gateway. Self-Repair (prototype) drafts TypeScript PRs on breaking API changes; leaked-key and retirement checks catch risks before release.",
+    "RaksHex Budget Lock enforces workspace, agent, and gateway-key spend caps on supported API calls routed through its gateway. Self-Repair is an early prototype; leaked-key scanning is in development.",
   alternates: { canonical: "/" },
   keywords: [
     "LLM budget cap",

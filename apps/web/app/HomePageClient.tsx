@@ -16,17 +16,17 @@ const HOW_IT_WORKS = [
   {
     step: "01",
     title: "Change the base URL",
-    body: "Point your OpenAI-compatible (/v1/chat/completions) or Anthropic (/v1/messages) client at the RaksHex gateway with a RaksHex key and an x-rakshex-agent-id header.",
+    body: "Route supported OpenAI or Anthropic requests through the RaksHex gateway using your workspace key and agent ID.",
   },
   {
     step: "02",
     title: "Set hard spend caps",
-    body: "Configure monthly caps per workspace, per agent, and per gateway key. Alerts fire at 50%, 80%, and 100% via the budget.threshold webhook.",
+    body: "Set monthly workspace, agent, and gateway-key caps. Threshold alerts fire at 50%, 80%, and 100%.",
   },
   {
     step: "03",
     title: "Refuse over-cap calls before they run",
-    body: "Every applicable cap is checked together before the request is forwarded. Worst-case cost is reserved upfront, settled to real cost afterwards, and over-limit calls fail with HTTP 403 rakshex_budget_blocked.",
+    body: "RaksHex checks every applicable cap, reserves estimated cost, and blocks over-limit calls before forwarding.",
   },
 ] as const;
 
@@ -48,11 +48,11 @@ const THREE_PARTS = [
     status: "Private beta",
     statusClass: "rx-status-live",
     summary:
-      "Hard spend caps checked before each OpenAI-compatible (/v1/chat/completions) or Anthropic (/v1/messages) call routed through the RaksHex gateway.",
+      "Rejects over-cap OpenAI-compatible and Anthropic requests before they reach the provider.",
     bullets: [
-      "Checks workspace, agent, and gateway-key caps together before sending.",
-      "Reserves worst-case cost from a catalog of ~3,400 models and settles to real cost afterwards. Each workspace's spend checks run one at a time, so two calls cannot both pass a cap at once.",
-      "Auto-resets monthly caps, emits 50% / 80% / 100% budget.threshold webhooks, and lets you revoke a gateway key instantly (for example, when it leaks).",
+      "Checks workspace, agent, and gateway-key caps together.",
+      "Reserves estimated cost, then settles to actual usage; caps reset monthly.",
+      "Revoke a RaksHex gateway key instantly if it is exposed.",
     ],
     limit: "Only calls routed through the RaksHex gateway are capped. Calls made directly to a provider are not.",
     href: "/features#budget-lock",
@@ -64,11 +64,11 @@ const THREE_PARTS = [
     status: "Prototype",
     statusClass: "rx-status-proto",
     summary:
-      "Finds TypeScript call sites affected by an API change, proposes the minimal fix as a draft pull request, checks compilation, and waits for a human.",
+      "Proposes minimal TypeScript fixes for API changes, then leaves the decision with your team.",
     bullets: [
-      "Verifies the patch compiles with tsc --noEmit (not a sandbox, not your test suite).",
-      "Opens a draft PR only. It never merges automatically.",
-      "Today: one migration rule, Stripe API version 2026-09-30.endive (payment_method_types → allowed_payment_method_types for card-only Checkout).",
+      "Early prototype with one Stripe migration rule.",
+      "Checks TypeScript compilation; it does not run your test suite.",
+      "Creates draft pull requests only. It never merges automatically.",
     ],
     limit: "Prototype with a single migration rule today. Compilation check only; human review and test runs stay yours.",
     href: "/features#self-repair",
@@ -80,13 +80,13 @@ const THREE_PARTS = [
     status: "In development",
     statusClass: "rx-status-dev",
     summary:
-      "Bundle secret scanning and API retirement checks via the CLI today, paired with instant gateway key revocation.",
+      "Leaked-key scanning is in development. RaksHex gateway-key revocation is available.",
     bullets: [
-      "rakshex secrets --bundle scans .next/static, dist, and build for browser-exposed keys (OpenAI incl. sk-proj, Anthropic, Google/Gemini, Stripe, AWS, GitHub, Slack).",
-      "rakshex retirements flags code affected by API retirements before things break in production.",
-      "One-button revoke kills the RaksHex gateway key immediately; provider-side revocation is planned.",
+      "Planned CLI scans for browser-exposed keys and API retirement risks.",
+      "Revoking a RaksHex key stops traffic routed through RaksHex.",
+      "Provider-side keys remain under your control and must be revoked separately.",
     ],
-    limit: "One-button revoke disables the RaksHex gateway key; revoking upstream provider keys directly is planned.",
+    limit: "Gateway-key revocation does not revoke upstream provider keys.",
     href: "/features#leaked-keys",
   },
 ] as const;
@@ -126,9 +126,9 @@ function HeroConsole() {
         <span className="rx-window-dot" />
         <span className="rx-window-dot" />
         <span className="rx-window-dot" />
-        <span className="ml-2 font-mono text-[11px] text-neutral-400">gateway · live requests</span>
+        <span className="ml-2 font-mono text-[11px] text-neutral-400">request inspector</span>
         <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-500">
-          Illustration
+          Simulated data
         </span>
       </div>
 
@@ -150,8 +150,8 @@ function HeroConsole() {
       </div>
 
       <div>
-        {CONSOLE_ROWS.map((row, i) => (
-          <div key={i} className="rx-console-row">
+            {CONSOLE_ROWS.map((row) => (
+              <div key={`${row.agent}-${row.model}-${row.result}`} className="rx-console-row">
             <span className="truncate text-neutral-500">{row.agent}</span>
             <span className="truncate text-neutral-300">{row.model}</span>
             {row.tone === "ok" && (
@@ -177,8 +177,8 @@ function HeroConsole() {
       </div>
 
       <figcaption className="border-t border-white/[0.06] bg-rose-500/[0.04] px-4 py-3 font-mono text-[11px] leading-5 text-neutral-400">
-        <span className="text-rose-300">rakshex_budget_blocked</span>: worst-case reservation would
-        exceed the cap, so the provider is never called.
+        <span className="text-rose-300">rakshex_budget_blocked</span>: this simulated request exceeds
+        the cap, so it would be stopped before reaching the provider.
       </figcaption>
     </figure>
   );
@@ -210,287 +210,196 @@ function SectionHead({
 
 export default function RootHomePage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-transparent pb-0 pt-[94px] font-sans text-white selection:bg-[#14B8A6] selection:text-black">
-      {/* Hero */}
-      <section className="relative">
+    <main className="rx-home min-h-screen overflow-x-clip bg-transparent pb-0 pt-[94px] font-sans text-white selection:bg-[#14B8A6] selection:text-black">
+      <section className="rx-home-hero relative isolate">
         <div className="rx-hero-bg" aria-hidden="true" />
-        <div className="relative mx-auto grid w-full max-w-[1280px] gap-12 px-5 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 xl:px-8">
-          <div>
-            <Link href="/waitlist" className="rx-pill">
-              <span className="rx-pill-tag">Private beta</span>
-              <span>Budget Lock is open by request</span>
-              <ArrowRight className="h-3.5 w-3.5 text-neutral-500" aria-hidden="true" />
-            </Link>
-            <h1 className="rx-hero-headline rx-gradient-text mt-6 max-w-3xl text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">
-              Cap what your code spends on APIs, before the call runs.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-neutral-400 sm:text-lg sm:leading-8">
-              Spend limits and change safety for the APIs your code depends on:{" "}
-              <strong className="font-medium text-neutral-100">Budget Lock</strong> (private beta)
-              refuses calls over your cap before they cost money,{" "}
-              <strong className="font-medium text-neutral-100">Self-Repair</strong> (prototype) drafts
-              TypeScript fixes when an API changes, and{" "}
-              <strong className="font-medium text-neutral-100">leaked-key alerts</strong> revoke a
-              RaksHex key found in public code (live; starts once GitHub enrolls RaksHex).
+        <div className="rx-home-container relative mx-auto grid w-full max-w-[1320px] gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1fr_0.92fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
+          <div className="rx-home-hero-copy">
+            <p className="rx-home-kicker">
+              <span className="rx-home-kicker-dot" aria-hidden="true" />
+              API safety, before production
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <h1 className="rx-hero-headline rx-gradient-text mt-6 max-w-3xl text-[2.85rem] font-semibold tracking-[-0.045em] sm:text-6xl lg:text-[4.5rem]">
+              Put a hard limit on <span className="rx-home-highlight">API spend.</span>
+            </h1>
+            <p className="rx-home-lede mt-6 max-w-xl text-base leading-7 text-neutral-300 sm:text-lg sm:leading-8">
+              RaksHex Budget Lock checks every configured cap before a request reaches the provider.
+              Route supported OpenAI and Anthropic traffic through one gateway—and keep the decision
+              in your hands.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href="/waitlist" className="rx-btn rx-btn-primary rx-btn-lg">
-                Request access <ArrowRight className="rx-btn-arrow" aria-hidden="true" />
+                Request private beta <ArrowRight className="rx-btn-arrow" aria-hidden="true" />
               </Link>
               <Link href="/demo" className="rx-btn rx-btn-secondary rx-btn-lg">
-                See the demo
+                Explore the demo
               </Link>
             </div>
-            <p className="mt-6 text-xs leading-5 text-neutral-500">
-              Works with the OpenAI and Anthropic SDKs. The current CLI and SDK are not yet
-              published. Access is by request.
+            <p className="mt-4 text-xs leading-5 text-neutral-500">
+              SDK packages are not yet published. Access is currently by request.
             </p>
+            <div className="rx-home-proof mt-8" aria-label="Product principles">
+              <span><CheckCircle2 aria-hidden="true" /> Pre-call spend checks</span>
+              <span><CheckCircle2 aria-hidden="true" /> OpenAI + Anthropic compatible</span>
+              <span><CheckCircle2 aria-hidden="true" /> Human-reviewed changes</span>
+            </div>
           </div>
 
-          <HeroConsole />
+          <div className="rx-home-hero-visual">
+            <div className="rx-home-visual-label">
+              <span className="rx-home-visual-mark"><Lock aria-hidden="true" /></span>
+              <span><strong>Budget Lock</strong><small>Request decision preview</small></span>
+              <span className="rx-home-simulated">SIMULATED</span>
+            </div>
+            <HeroConsole />
+            <p className="rx-home-visual-note">Illustrative data only · no customer traffic shown</p>
+          </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section
-        id="how-it-works"
-        className="mx-auto w-full max-w-[1280px] px-5 py-16 sm:px-6 xl:px-8"
-        aria-label="How Budget Lock works"
-      >
+      <section className="rx-home-ribbon" aria-label="RaksHex product principles">
+        <div className="rx-home-container mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-5 sm:px-8 lg:justify-between">
+          <span>Protect spend before it leaves your stack</span>
+          <span>Clear boundaries, no hidden claims</span>
+          <span>Human approval stays in the loop</span>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="rx-home-section rx-home-container mx-auto w-full max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28" aria-label="How Budget Lock works">
         <SectionHead
-          eyebrow="How Budget Lock works"
-          title="One base-URL change. Pre-call spend enforcement."
+          eyebrow="The request path"
+          title="A simple route. A decision before the call."
           action={{ href: "/docs/quickstart", label: "Read the quickstart" }}
         />
-
-        <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-start">
-          <ol className="grid gap-4">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+          <ol className="rx-home-steps grid gap-3">
             {HOW_IT_WORKS.map((item) => (
-              <li key={item.step} className="rx-card flex gap-5 p-5 sm:p-6">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#14B8A6]/35 bg-[#14B8A6]/10 font-mono text-xs font-semibold text-[#5EEAD4]">
-                  {item.step}
-                </span>
+              <li key={item.step} className="rx-home-step rx-card flex gap-5 p-5 sm:p-6">
+                <span className="rx-home-step-number">{item.step}</span>
                 <div>
                   <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-neutral-400">{item.body}</p>
+                  <p className="mt-2 text-sm leading-6 text-neutral-400">{item.body}</p>
                 </div>
               </li>
             ))}
           </ol>
-
-          <div className="rx-window lg:sticky lg:top-28">
+          <div className="rx-home-code rx-window">
             <div className="rx-window-bar">
               <span className="rx-window-dot" />
               <span className="rx-window-dot" />
               <span className="rx-window-dot" />
               <span className="ml-2 font-mono text-[11px] text-neutral-400">client.ts</span>
-              <span className="ml-auto font-mono text-[10px] text-[#5EEAD4]">2 lines change</span>
+              <span className="ml-auto font-mono text-[10px] text-[#5EEAD4]">ROUTE THROUGH GATEWAY</span>
             </div>
-            <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-6 text-neutral-200">
-              <code>{BASE_URL_SNIPPET}</code>
-            </pre>
+            <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-6 text-neutral-200 sm:p-7 sm:text-[13px]"><code>{BASE_URL_SNIPPET}</code></pre>
+            <div className="rx-home-code-foot"><span>One base URL change</span><span>Limits apply to routed calls only</span></div>
           </div>
         </div>
       </section>
 
-      {/* Three parts */}
-      <section
-        id="parts"
-        className="mx-auto w-full max-w-[1280px] px-5 py-16 sm:px-6 xl:px-8"
-        aria-label="Three parts of RaksHex"
-      >
-        <SectionHead eyebrow="The three parts" title="Built in this order, with clear status for each." />
-
-        <div className="grid gap-5 lg:grid-cols-3">
-          {THREE_PARTS.map((part) => {
-            const Icon = part.icon;
-            return (
-              <article key={part.name} className="rx-card rx-card-hover flex flex-col justify-between p-6 sm:p-7">
-                <div>
+      <section id="parts" className="rx-home-products relative py-20 sm:py-24" aria-label="RaksHex products">
+        <div className="rx-home-container mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+          <SectionHead eyebrow="A focused safety toolkit" title="Built for the moments that get expensive." />
+          <div className="grid gap-4 lg:grid-cols-3">
+            {THREE_PARTS.map((part) => {
+              const Icon = part.icon;
+              return (
+                <article key={part.name} className="rx-home-feature rx-card rx-card-hover flex flex-col p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#5EEAD4]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    <span className="rx-home-feature-icon"><Icon aria-hidden="true" /></span>
                     <span className={`rx-status ${part.statusClass}`}>{part.status}</span>
                   </div>
-
-                  <h3 className="mt-5 text-xl font-semibold tracking-[-0.01em] text-white">{part.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-neutral-300">{part.summary}</p>
-
-                  <ul className="mt-5 space-y-2.5 text-[13px] leading-5 text-neutral-400">
+                  <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em] text-white">{part.name}</h3>
+                  <p className="mt-3 text-sm leading-6 text-neutral-300">{part.summary}</p>
+                  <ul className="mt-5 space-y-3 text-[13px] leading-5 text-neutral-400">
                     {part.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" aria-hidden="true" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="mt-7 border-t border-white/[0.07] pt-5">
-                  <p className="text-xs leading-5 text-neutral-500">
-                    <span className="font-semibold text-neutral-400">Limit: </span>
-                    {part.limit}
-                  </p>
-                  <Link href={part.href} className="rx-link mt-4">
-                    Learn more <ArrowRight aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+                  <div className="mt-auto border-t border-white/[0.08] pt-5">
+                    <p className="text-xs leading-5 text-neutral-500"><span className="font-semibold text-neutral-300">Current boundary: </span>{part.limit}</p>
+                    <Link href={part.href} className="rx-link mt-4">Explore {part.name} <ArrowRight aria-hidden="true" /></Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Honest limits */}
-      <section
-        id="limits"
-        className="mx-auto w-full max-w-[1280px] px-5 py-16 sm:px-6 xl:px-8"
-        aria-label="What RaksHex does not do"
-      >
-        <div className="rx-card p-6 sm:p-10">
-          <div className="flex items-center gap-2 text-amber-300">
+      <section id="free-tools" className="rx-home-container mx-auto w-full max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28" aria-label="Developer tools">
+        <SectionHead
+          eyebrow="For the people shipping code"
+          title="Catch tomorrow&apos;s breakage in today&apos;s build."
+          action={{ href: "/docs/cli", label: "Explore CLI docs" }}
+        />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <article className="rx-home-tool rx-card p-6 sm:p-8">
+            <div className="rx-home-tool-command"><Terminal aria-hidden="true" /><code>rakshex retirements</code></div>
+            <h3 className="mt-5 text-lg font-semibold text-white">API retirement checks</h3>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-neutral-400">Find TypeScript call sites that may be affected by scheduled or completed API retirements, then review the findings before release.</p>
+            <p className="rx-home-tool-note mt-5">Local analysis · no automatic code changes</p>
+          </article>
+          <article className="rx-home-tool rx-card p-6 sm:p-8">
+            <div className="rx-home-tool-command"><KeyRound aria-hidden="true" /><code>rakshex secrets --bundle</code></div>
+            <h3 className="mt-5 text-lg font-semibold text-white">Built-bundle secret scan</h3>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-neutral-400">Check browser-bound build output for accidentally exposed provider and platform keys before you deploy.</p>
+            <p className="rx-home-tool-note mt-5">CLI availability is limited · package not yet published</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="limits" className="rx-home-container mx-auto w-full max-w-[1320px] px-5 py-8 sm:px-8 lg:py-12" aria-label="Product boundaries">
+        <div className="rx-home-boundaries rx-card p-6 sm:p-9 lg:p-10">
+          <div className="flex items-center gap-2 text-amber-200">
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
-              Honest limits
-            </span>
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]">What this does—and doesn&apos;t—do</span>
           </div>
-          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
-            What RaksHex does not do
-          </h2>
-          <div className="mt-8 grid gap-x-10 gap-y-7 md:grid-cols-2">
+          <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">Trust starts with clear boundaries.</h2>
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
             {HONEST_LIMITS.map((item) => (
-              <div key={item.title} className="border-l-2 border-amber-400/30 pl-4">
+              <div key={item.title} className="rx-home-boundary-item">
                 <h3 className="text-sm font-semibold text-white">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-neutral-400">{item.body}</p>
+                <p className="mt-2 text-sm leading-6 text-neutral-400">{item.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Free CLI tools */}
-      <section
-        id="free-tools"
-        className="mx-auto w-full max-w-[1280px] px-5 py-16 sm:px-6 xl:px-8"
-        aria-label="Free CLI checks"
-      >
-        <SectionHead
-          eyebrow="Free local checks"
-          title="Two CLI checks you can run on your build and codebase."
-          action={{ href: "/docs/cli", label: "CLI reference" }}
-        />
-
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="rx-card rx-card-hover p-6 sm:p-7">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-xs text-[#5EEAD4]">
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              <code>rakshex retirements</code>
-            </div>
-            <h3 className="mt-4 text-lg font-semibold text-white">API retirement check</h3>
-            <p className="mt-2 text-sm leading-6 text-neutral-400">
-              Finds TypeScript call sites affected by scheduled or completed API retirements:
-            </p>
-            <ul className="mt-3 space-y-2 text-[13px] leading-5 text-neutral-400">
-              <li className="flex gap-2.5">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#14B8A6]" />
-                OpenAI Assistants API: shut down 2026-08-26.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#14B8A6]" />
-                <span>
-                  GPT-4o / 4.1 API retirement: reported for 2027-01-14 (reported, verify on
-                  OpenAI&apos;s deprecations page).
-                </span>
-              </li>
-              <li className="flex gap-2.5">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#14B8A6]" />
-                Stripe API 2026-09-30.endive: Checkout card-only parameter change.
-              </li>
-            </ul>
+      <section id="founder" className="rx-home-container mx-auto w-full max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+        <div className="rx-home-founder grid gap-8 border-y border-white/[0.09] py-9 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <p className="rx-eyebrow">Built in Bengaluru</p>
+            <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">A small team. A serious problem.</h2>
+            <p className="mt-2 text-sm text-neutral-400">Early-stage · Private beta</p>
           </div>
-
-          <div className="rx-card rx-card-hover p-6 sm:p-7">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-xs text-[#5EEAD4]">
-              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-              <code>rakshex secrets --bundle</code>
-            </div>
-            <h3 className="mt-4 text-lg font-semibold text-white">Built-bundle secret scan</h3>
-            <p className="mt-2 text-sm leading-6 text-neutral-400">
-              Scans your built output (<code>.next/static</code>, <code>dist</code>,{" "}
-              <code>build</code>) for keys that accidentally ship to browsers.
-            </p>
-            <p className="mt-3 text-[13px] leading-6 text-neutral-400">
-              Detects OpenAI (including <code>sk-proj</code>), Anthropic, Google/Gemini, Stripe, AWS,
-              GitHub, and Slack keys before you deploy.
-            </p>
+          <div>
+            <p className="max-w-2xl text-sm leading-7 text-neutral-300">RaksHex is being built by Akshay Kammar and team in Bengaluru, India. We&apos;re early, we&apos;re building in public, and we keep product claims tied to what works today.</p>
+            <a href="mailto:akshaykammar31@gmail.com" className="rx-link mt-5">Talk to the founder <ArrowRight aria-hidden="true" /></a>
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="mx-auto w-full max-w-[1280px] px-5 py-12 sm:px-6 xl:px-8" id="founder">
-        <div className="grid gap-6 border-y border-white/[0.07] py-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div>
-            <p className="rx-eyebrow">Team</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
-              Akshay Kammar &amp; team
-            </h2>
-            <p className="mt-1 text-sm text-neutral-400">Bengaluru, India</p>
-          </div>
-          <div>
-            <p className="text-sm leading-6 text-neutral-400">
-              RaksHex is built by an early-stage team in Bengaluru, India. We are in private beta and
-              keep our claims limited to what the code does today.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <a href="mailto:akshaykammar31@gmail.com" className="rx-btn rx-btn-secondary rx-btn-sm">
-                akshaykammar31@gmail.com
-              </a>
-              <a
-                href="https://www.instagram.com/rakshex.in?igsi=YWlzcDg2ODcybmpz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rx-btn rx-btn-ghost rx-btn-sm"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://www.reddit.com/u/RaksHex_in/s/8zzCSUdomW"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rx-btn rx-btn-ghost rx-btn-sm"
-              >
-                Reddit
-              </a>
+      <section className="rx-home-container mx-auto w-full max-w-[1320px] px-5 pb-20 sm:px-8 lg:pb-28">
+        <div className="rx-home-cta rx-card rx-card-accent relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 lg:px-16">
+          <div className="rx-home-cta-content">
+            <p className="rx-eyebrow">Access by request</p>
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">Start with one key. See what you can protect.</h2>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-neutral-300 sm:text-base">Explore the interactive demo, or tell us what your team needs from a spend-control layer.</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link href="/waitlist" className="rx-btn rx-btn-primary rx-btn-lg">Request beta access <ArrowRight className="rx-btn-arrow" aria-hidden="true" /></Link>
+              <Link href="/demo" className="rx-btn rx-btn-secondary rx-btn-lg">Try the demo</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="mx-auto w-full max-w-[1280px] px-5 pb-24 pt-8 sm:px-6 xl:px-8">
-        <div className="rx-card rx-card-accent overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16">
-          <p className="rx-eyebrow justify-center">Private beta · access by request</p>
-          <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-            Start by capping one gateway key.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-neutral-400 sm:text-base">
-            Try the interactive browser simulation right now, or request a private-beta workspace for
-            your team.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/waitlist" className="rx-btn rx-btn-primary rx-btn-lg">
-              Request access <ArrowRight className="rx-btn-arrow" aria-hidden="true" />
-            </Link>
-            <Link href="/demo" className="rx-btn rx-btn-secondary rx-btn-lg">
-              See the demo
-            </Link>
-          </div>
+          <div className="rx-home-cta-mark" aria-hidden="true"><Lock /></div>
         </div>
       </section>
 
       <Footer />
-    </div>
+    </main>
   );
 }
