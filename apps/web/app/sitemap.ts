@@ -25,7 +25,6 @@ const routes = [
   "/cookies",
   "/legal",
   "/legal/dpa",
-  "/legal/sla",
   "/legal/aup",
   "/legal/refund",
   "/legal/subprocessors",

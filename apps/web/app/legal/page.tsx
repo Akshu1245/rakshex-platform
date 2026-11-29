@@ -34,14 +34,6 @@ const documents = [
     icon: FileText,
   },
   {
-    title: "Enterprise SLA",
-    description:
-      "Order-form SLA with availability target, support response targets, exclusions, and credits.",
-    href: "/legal/sla",
-    download: "/legal/rakshex-enterprise-sla.docx",
-    icon: FileText,
-  },
-  {
     title: "Acceptable Use Policy",
     description:
       "Boundaries for authorised scans, integrations, models, and AI-supported workflows.",
@@ -89,7 +81,8 @@ export default function LegalCenter() {
             shown; paid access is by invite or an executed Order Form only. There is no live
             checkout, tax or GST collection, auto-renewal, or self-serve purchase. Enterprise
             paperwork becomes binding when incorporated into an executed Order Form. The online
-            Terms page is the current contract.
+            Terms page is the current contract. There is no uptime SLA and no service credits
+            during the private beta.
           </p>
         </header>
 

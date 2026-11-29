@@ -230,8 +230,8 @@ export default function RootHomePage() {
               refuses calls over your cap before they cost money,{" "}
               <strong className="font-medium text-neutral-100">Self-Repair</strong> (prototype) drafts
               TypeScript fixes when an API changes, and{" "}
-              <strong className="font-medium text-neutral-100">leaked-key alerts</strong> (in
-              development) scan built bundles for exposed secrets.
+              <strong className="font-medium text-neutral-100">leaked-key alerts</strong> revoke a
+              RaksHex key found in public code (live; starts once GitHub enrolls RaksHex).
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/waitlist" className="rx-btn rx-btn-primary rx-btn-lg">
@@ -242,8 +242,8 @@ export default function RootHomePage() {
               </Link>
             </div>
             <p className="mt-6 text-xs leading-5 text-neutral-500">
-              Works with the OpenAI and Anthropic SDKs · CLI and SDK not yet on npm. Access is by
-              request.
+              Works with the OpenAI and Anthropic SDKs. The current CLI and SDK are not yet
+              published. Access is by request.
             </p>
           </div>
 

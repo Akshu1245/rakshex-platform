@@ -12,7 +12,7 @@ describe("isPublicPath", () => {
     expect(PUBLIC_PATH_PREFIXES).toContain("/dpa");
     expect(isPublicPath("/legal")).toBe(true);
     expect(isPublicPath("/legal/dpa")).toBe(true);
-    expect(isPublicPath("/legal/sla")).toBe(true);
+    expect(isPublicPath("/legal/dpa")).toBe(true);
     expect(isPublicPath("/legal/aup")).toBe(true);
     expect(isPublicPath("/legal/refund")).toBe(true);
     expect(isPublicPath("/legal/subprocessors")).toBe(true);
